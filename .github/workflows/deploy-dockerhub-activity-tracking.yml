@@ -25,6 +25,11 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
+      - name: Run Activity Tracking tests
+        run: |
+          cd activity-tracking
+          npm test
+
       - name: Build, tag, and push image to Docker Hub (Activity Tracking)
         run: |
           cd activity-tracking
