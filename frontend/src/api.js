@@ -1,7 +1,14 @@
 import axios from 'axios';
-import config from './config';
 
-const baseURL = config.apiUrl
+function getUrl() {
+    if (process.env.CODESPACES === "true") {
+        return `https://${process.env.CODESPACE_NAME}-5300.app.github.dev`;
+    } else {
+        return `http://localhost:5300`;
+    }
+}
+
+const baseURL = getUrl();
 
 const api = axios.create({
     baseURL
