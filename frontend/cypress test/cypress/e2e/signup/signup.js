@@ -19,5 +19,5 @@ And("I click the signup button", () => {
 });
 
 Then("I should be be informed user already exists", () => {
-  cy.contains("User already exists - please log in").should("be.visible"); // Replace with an element or text on the dashboard page
+  cy.contains("User already exists - please log in").should("be.visible");
 });

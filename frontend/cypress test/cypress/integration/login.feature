@@ -1,6 +1,6 @@
 Feature: Login
 
-    Scenario Outline: Login to Orange CRM Website
+    Scenario Outline: Login to Website
 
         Given User is at the login page
         When User enters username as '<username>' and password as '<password>'

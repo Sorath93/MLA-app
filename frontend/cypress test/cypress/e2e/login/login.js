@@ -1,7 +1,7 @@
 import { Given, When, Then, And } from "cypress-cucumber-preprocessor/steps";
 
 Given("I open the website", () => {
-  cy.visit("http://localhost:80"); // Replace with your website URL
+  cy.visit("http://localhost:80");
 });
 
 When(
@@ -18,13 +18,13 @@ And("I click the login button", () => {
 });
 
 Then("I should be logged in", () => {
-  cy.url().should("eq", "http://localhost/trackExercise"); // Replace with the expected URL after successful login
+  cy.url().should("eq", "http://localhost/trackExercise");
 
-  cy.contains("Track exercise").should("be.visible"); // Replace with an element or text on the dashboard page
+  cy.contains("Track exercise").should("be.visible");
 });
 
 Given("I open the website to the login screen", () => {
-  cy.visit("http://localhost:80"); // Replace with your website URL
+  cy.visit("http://localhost:80");
 });
 
 When(
@@ -41,5 +41,5 @@ And("I click on the login button", () => {
 });
 
 Then("I should not be logged in", () => {
-  cy.contains("Failed to login").should("be.visible"); // Replace with an element or text on the dashboard page
+  cy.contains("Failed to login").should("be.visible");
 });
