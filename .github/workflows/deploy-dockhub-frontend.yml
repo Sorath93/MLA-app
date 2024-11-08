@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: |
           cd frontend
-          npm install
+          npm install --legacy-peer-deps
       - name: Cypress run
         uses: cypress-io/github-action@v6
   build:
