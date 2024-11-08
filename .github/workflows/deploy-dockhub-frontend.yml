@@ -1,6 +1,9 @@
 name: Deploy to Frontend Docker Hub
 
 on:
+  push:
+    branches:
+      - add-e2e-to-pipelines
   pull_request:
     paths:
       - "frontend/**"
@@ -10,6 +13,19 @@ on:
       - main
 
 jobs:
+  cypress-run:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v4.1.0
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+      - name: Cypress run
+        uses: cypress-io/github-action@v6
   build:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
