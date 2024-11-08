@@ -18,25 +18,12 @@ public class AuthController {
 
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
-<<<<<<< Updated upstream
-        if (userRepository.existsByUsername(user.getUsername())) {
-            return ResponseEntity.badRequest().body("User already exists - please log in");
-        }
-
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        userRepository.save(user);
-        return ResponseEntity.ok("User registered successfully!");
-=======
         return authService.registerUser(user);
->>>>>>> Stashed changes
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@RequestBody User user) {
         return authService.authenticateUser(user);
     }
-<<<<<<< Updated upstream
-=======
 
->>>>>>> Stashed changes
 }
