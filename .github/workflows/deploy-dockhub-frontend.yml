@@ -29,6 +29,8 @@ jobs:
           npm install --legacy-peer-deps
       - name: Cypress run
         uses: cypress-io/github-action@v6
+        with:
+          working-directory: ./frontend
   build:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
