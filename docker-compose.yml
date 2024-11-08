@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 services:
   nginx:
     image: nginx:latest
@@ -29,6 +29,8 @@ services:
       dockerfile: Dockerfile
     environment:
       - NODE_ENV=development
+      - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
+      - MONGO_DB=activity
     depends_on:
       - mongodb
     networks:
@@ -41,6 +43,7 @@ services:
     environment:
       - NODE_ENV=development
       - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
+      - MONGO_DB=activity
     depends_on:
       - mongodb
     networks:
@@ -51,7 +54,7 @@ services:
       context: ./authservice
       dockerfile: Dockerfile
     environment:
-      - SPRING_DATA_MONGODB_DATABASE=test
+      - SPRING_DATA_MONGODB_DATABASE=authservice
       - SPRING_DATA_MONGODB_URI=mongodb://root:cfgmla23@mongodb:27017
     depends_on:
       - mongodb
