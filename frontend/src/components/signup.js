@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Button, Form, Alert } from "react-bootstrap";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import config from "../config";
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ username: "", password: "" });
@@ -18,15 +19,13 @@ const Signup = ({ onSignup }) => {
 
     try {
       const response = await axios.post(
-        "http://localhost:8080/api/auth/signup",
+        `${config.apiUrl}/auth/signup`,
         formData
       );
-
       if (response.data === "User registered successfully!") {
         console.log("User registered successfully");
         onSignup(formData.username);
       } else {
-        console.log("error in user registration process");
         setError(response.data);
       }
     } catch (error) {
