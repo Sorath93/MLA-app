@@ -27,6 +27,8 @@ jobs:
       - name: Install dependencies
         run: |
           npm install --legacy-peer-deps
+      - name: List files in frontend directory
+        run: ls -R ./MLA-app/frontend
       - name: Cypress run
         uses: cypress-io/github-action@v6
         with:
