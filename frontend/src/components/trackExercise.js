@@ -17,8 +17,9 @@ const TrackExercise = ({ currentUser }) => {
     description: '',
     duration: 0,
     date: new Date(),
+    distance: 0, // New field for distance
   });
-  const [message, setMessage] = useState(''); 
+  const [message, setMessage] = useState('');
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -37,11 +38,11 @@ const TrackExercise = ({ currentUser }) => {
         description: '',
         duration: 0,
         date: new Date(),
+        distance: '', // Reset distance
       });
 
       setMessage('Activity logged successfully! Well done!');
       setTimeout(() => setMessage(''), 2000);
-      
     } catch (error) {
       console.error('There was an error logging your activity!', error);
     }
@@ -51,56 +52,96 @@ const TrackExercise = ({ currentUser }) => {
     <div>
       <h3>Track exercise</h3>
       <Form onSubmit={onSubmit} style={{ maxWidth: '400px', margin: 'auto' }}>
-        
-        <Form.Group controlId="formDate" className="form-margin">
+        <Form.Group controlId='formDate' className='form-margin'>
           <Form.Label>Date:</Form.Label>
-          <DatePicker 
+          <DatePicker
             selected={state.date}
             onChange={(date) => setState({ ...state, date })}
-            dateFormat="yyyy/MM/dd"
+            dateFormat='yyyy/MM/dd'
           />
         </Form.Group>
+
         <div style={{ marginBottom: '20px' }}>
-          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
-            <DirectionsRunIcon fontSize="large" />
+          <IconButton
+            color={state.exerciseType === 'Running' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Running' })}
+          >
+            <DirectionsRunIcon fontSize='large' />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cycling' })}>
-            <BikeIcon fontSize="large" />
+          <IconButton
+            color={state.exerciseType === 'Cycling' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Cycling' })}
+          >
+            <BikeIcon fontSize='large' />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Swimming' })}>
-            <PoolIcon fontSize="large" />
+          <IconButton
+            color={state.exerciseType === 'Swimming' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Swimming' })}
+          >
+            <PoolIcon fontSize='large' />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Gym' })}>
-            <FitnessCenterIcon fontSize="large" />
+          <IconButton
+            color={state.exerciseType === 'Gym' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Gym' })}
+          >
+            <FitnessCenterIcon fontSize='large' />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Other' })}>
-            <OtherIcon fontSize="large" /> 
+          <IconButton
+            color={state.exerciseType === 'Other' ? 'primary' : 'default'}
+            onClick={() => setState({ ...state, exerciseType: 'Other' })}
+          >
+            <OtherIcon fontSize='large' />
           </IconButton>
         </div>
-        <Form.Group controlId="description" style={{ marginBottom: '20px' }}>
+
+        <Form.Group controlId='description' style={{ marginBottom: '20px' }}>
           <Form.Label>Description:</Form.Label>
-          <Form.Control 
-            as="textarea"
+          <Form.Control
+            as='textarea'
             rows={3}
-            required 
-            value={state.description} 
-            onChange={(e) => setState({ ...state, description: e.target.value })}
+            required
+            value={state.description}
+            onChange={(e) =>
+              setState({ ...state, description: e.target.value })
+            }
           />
         </Form.Group>
-        <Form.Group controlId="duration" style={{ marginBottom: '40px' }}>
+
+        <Form.Group controlId='duration' style={{ marginBottom: '20px' }}>
           <Form.Label>Duration (in minutes):</Form.Label>
-          <Form.Control 
-            type="number" 
-            required 
-            value={state.duration} 
+          <Form.Control
+            type='number'
+            required
+            value={state.duration}
             onChange={(e) => setState({ ...state, duration: e.target.value })}
           />
         </Form.Group>
-        <Button variant="success" type="submit">
+
+        {/* Conditionally render the distance field for running */}
+        {state.exerciseType === 'Running' && (
+          <Form.Group
+            controlId='distance'
+            style={{
+              marginBottom: '20px',
+              maxWidth: '100px',
+              marginLeft: 'auto',
+              marginRight: 'auto',
+            }}
+          >
+            <Form.Label>Distance (km):</Form.Label>
+            <Form.Control
+              type='number'
+              value={state.distance}
+              onChange={(e) => setState({ ...state, distance: e.target.value })}
+            />
+          </Form.Group>
+        )}
+
+        <Button variant='success' type='submit'>
           Save activity
         </Button>
       </Form>
-      {message && <p style={{color: 'green'}}>{message}</p>}
+      {message && <p style={{ color: 'green' }}>{message}</p>}
     </div>
   );
 };
