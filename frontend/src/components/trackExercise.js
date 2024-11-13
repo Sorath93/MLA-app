@@ -48,6 +48,7 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
+  console.log(state);
   return (
     <div>
       <h3>Track exercise</h3>
@@ -118,7 +119,8 @@ const TrackExercise = ({ currentUser }) => {
         </Form.Group>
 
         {/* Conditionally render the distance field for running */}
-        {state.exerciseType === 'Running' && (
+        {(state.exerciseType === 'Running' ||
+          state.exerciseType === 'Cycling') && (
           <Form.Group
             controlId='distance'
             style={{
