@@ -11,13 +11,57 @@ import OtherIcon from '@material-ui/icons/HelpOutline';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
+const muscleGroups = {
+  Chest: [
+    'Bench Press',
+    'Chest Fly',
+    'Incline Bench Press',
+    'Pec Deck Fly',
+    'Push-up',
+  ],
+  Back: [
+    'Bent-Over Row',
+    'Lat Pulldown',
+    'Pull-up',
+    'Seated Row',
+    'Single-Arm Dumbbell Row',
+  ],
+  Shoulders: [
+    'Dumbbell Lateral Raise',
+    'Overhead Press',
+    'Rear Delt Fly',
+    'Shoulder Press',
+    'Upright Row',
+  ],
+  Arms: [
+    'Bicep Curl',
+    'Close-Grip Bench Press',
+    'Hammer Curl',
+    'Tricep Dip',
+    'Tricep Pushdown',
+  ],
+  Legs: ['Calf Raise', 'Leg Curl', 'Leg Extension', 'Leg Press', 'Squat'],
+  Core: [
+    'Bicycle Crunch',
+    'Hanging Leg Raise',
+    'Plank',
+    'Russian Twist',
+    'Sit-up',
+  ],
+};
+
+const allStrengthExercises = Object.values(muscleGroups).flat().sort();
+
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
     duration: 0,
     date: new Date(),
-    distance: 0, // New field for distance
+    distance: 0,
+    muscleGroup: '',
+    strengthExercise: '',
+    reps: 0,
   });
   const [message, setMessage] = useState('');
 
@@ -38,7 +82,9 @@ const TrackExercise = ({ currentUser }) => {
         description: '',
         duration: 0,
         date: new Date(),
-        distance: '', // Reset distance
+        distance: '',
+        muscleGroup: '',
+        strengthExercise: '',
       });
 
       setMessage('Activity logged successfully! Well done!');
@@ -48,7 +94,21 @@ const TrackExercise = ({ currentUser }) => {
     }
   };
 
-  console.log(state);
+  const handleMuscleGroupChange = (e) => {
+    setState({ ...state, muscleGroup: e.target.value, strengthExercise: '' });
+  };
+
+  const handleStrengthExerciseChange = (e) => {
+    setState({ ...state, strengthExercise: e.target.value });
+  };
+
+  const getFilteredExercises = () => {
+    if (!state.muscleGroup || state.muscleGroup === 'All') {
+      return allStrengthExercises;
+    }
+    return muscleGroups[state.muscleGroup];
+  };
+
   return (
     <div>
       <h3>Track exercise</h3>
@@ -137,6 +197,65 @@ const TrackExercise = ({ currentUser }) => {
               onChange={(e) => setState({ ...state, distance: e.target.value })}
             />
           </Form.Group>
+        )}
+
+        {state.exerciseType === 'Gym' && (
+          <>
+            <Form.Group
+              controlId='muscleGroup'
+              style={{ marginBottom: '20px' }}
+            >
+              <Form.Label>Muscle Group:</Form.Label>
+              <Form.Control
+                as='select'
+                value={state.muscleGroup}
+                onChange={handleMuscleGroupChange}
+              >
+                <option value=''>Select Muscle Group</option>
+                <option value='All'>All</option>
+                {Object.keys(muscleGroups).map((group) => (
+                  <option key={group} value={group}>
+                    {group}
+                  </option>
+                ))}
+              </Form.Control>
+            </Form.Group>
+
+            <Form.Group
+              controlId='strengthExercise'
+              style={{ marginBottom: '20px' }}
+            >
+              <Form.Label>Strength Exercise:</Form.Label>
+              <Form.Control
+                as='select'
+                value={state.exercise}
+                onChange={handleStrengthExerciseChange}
+              >
+                <option value=''>Select Strength Exercise</option>
+                {getFilteredExercises().map((strengthExercise) => (
+                  <option key={strengthExercise} value={strengthExercise}>
+                    {strengthExercise}
+                  </option>
+                ))}
+              </Form.Control>
+            </Form.Group>
+            <Form.Group
+              controlId='Reps'
+              style={{
+                marginBottom: '20px',
+                maxWidth: '100px',
+                marginLeft: 'auto',
+                marginRight: 'auto',
+              }}
+            >
+              <Form.Label>Reps:</Form.Label>
+              <Form.Control
+                type='number'
+                value={state.reps}
+                onChange={(e) => setState({ ...state, reps: e.target.value })}
+              />
+            </Form.Group>
+          </>
         )}
 
         <Button variant='success' type='submit'>
