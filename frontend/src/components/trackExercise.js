@@ -154,29 +154,37 @@ const TrackExercise = ({ currentUser }) => {
             <OtherIcon fontSize='large' />
           </IconButton>
         </div>
+        {state.exerciseType && (
+          <>
+            <Form.Group
+              controlId='description'
+              style={{ marginBottom: '20px' }}
+            >
+              <Form.Label>Description:</Form.Label>
+              <Form.Control
+                as='textarea'
+                rows={3}
+                required
+                value={state.description}
+                onChange={(e) =>
+                  setState({ ...state, description: e.target.value })
+                }
+              />
+            </Form.Group>
 
-        <Form.Group controlId='description' style={{ marginBottom: '20px' }}>
-          <Form.Label>Description:</Form.Label>
-          <Form.Control
-            as='textarea'
-            rows={3}
-            required
-            value={state.description}
-            onChange={(e) =>
-              setState({ ...state, description: e.target.value })
-            }
-          />
-        </Form.Group>
-
-        <Form.Group controlId='duration' style={{ marginBottom: '20px' }}>
-          <Form.Label>Duration (in minutes):</Form.Label>
-          <Form.Control
-            type='number'
-            required
-            value={state.duration}
-            onChange={(e) => setState({ ...state, duration: e.target.value })}
-          />
-        </Form.Group>
+            <Form.Group controlId='duration' style={{ marginBottom: '20px' }}>
+              <Form.Label>Duration (in minutes):</Form.Label>
+              <Form.Control
+                type='number'
+                required
+                value={state.duration}
+                onChange={(e) =>
+                  setState({ ...state, duration: e.target.value })
+                }
+              />
+            </Form.Group>
+          </>
+        )}
 
         {/* Conditionally render the distance field for running */}
         {(state.exerciseType === 'Running' ||
@@ -276,10 +284,11 @@ const TrackExercise = ({ currentUser }) => {
             </Form.Group>
           </>
         )}
-
-        <Button variant='success' type='submit'>
-          Save activity
-        </Button>
+        {state.exerciseType && (
+          <Button variant='success' type='submit'>
+            Save activity
+          </Button>
+        )}
       </Form>
       {message && <p style={{ color: 'green' }}>{message}</p>}
     </div>
