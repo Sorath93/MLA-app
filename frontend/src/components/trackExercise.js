@@ -199,6 +199,25 @@ const TrackExercise = ({ currentUser }) => {
           </Form.Group>
         )}
 
+        {state.exerciseType === 'Swimming' && (
+          <Form.Group
+            controlId='distance'
+            style={{
+              marginBottom: '20px',
+              maxWidth: '100px',
+              marginLeft: 'auto',
+              marginRight: 'auto',
+            }}
+          >
+            <Form.Label>Distance (meters):</Form.Label>
+            <Form.Control
+              type='number'
+              value={state.distance}
+              onChange={(e) => setState({ ...state, distance: e.target.value })}
+            />
+          </Form.Group>
+        )}
+
         {state.exerciseType === 'Gym' && (
           <>
             <Form.Group
