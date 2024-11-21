@@ -33,7 +33,7 @@ router.post('/add', async (req, res) => {
       description,
       duration: Number(duration),
       date: Date.parse(date),
-      distance: distance ? Number(distance) : undefined,
+      distance: distance !== undefined ? Number(distance) : undefined, // Fix for distance = 0
       strengthExercise,
       reps: reps ? Number(reps) : undefined,
     });
@@ -41,7 +41,14 @@ router.post('/add', async (req, res) => {
     await newExercise.save();
     res.json({ message: 'Exercise added!' });
   } catch (error) {
-    res.status(400).json({ error: 'Error: ' + error.message });
+    if (error.name === 'ValidationError') {
+      // Extract errors in a structured format
+      const errors = Object.values(error.errors).map((err) => ({
+        field: err.path,
+        message: err.message,
+      }));
+      return res.status(400).json({ errors });
+    }
   }
 });
 
