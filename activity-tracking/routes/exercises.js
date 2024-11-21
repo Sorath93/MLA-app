@@ -33,9 +33,9 @@ router.post('/add', async (req, res) => {
       description,
       duration: Number(duration),
       date: Date.parse(date),
-      distance: distance !== undefined ? Number(distance) : undefined, // Fix for distance = 0
+      distance,
       strengthExercise,
-      reps: reps ? Number(reps) : undefined,
+      reps,
     });
 
     await newExercise.save();

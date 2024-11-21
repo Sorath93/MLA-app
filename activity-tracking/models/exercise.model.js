@@ -22,7 +22,9 @@ const exerciseSchema = new Schema(
     date: { type: Date, required: true },
     distance: {
       type: Number,
-      required: false,
+      required: function () {
+        return ['Running', 'Cycling', 'Swimming'].includes(this.exerciseType);
+      },
       min: [1, 'Distance should be positive.'],
     },
     muscleGroup: {
@@ -31,11 +33,15 @@ const exerciseSchema = new Schema(
     },
     strengthExercise: {
       type: String,
-      required: false,
+      required: function () {
+        return this.exerciseType === 'Gym';
+      },
     },
     reps: {
       type: Number,
-      required: false,
+      required: function () {
+        return this.exerciseType === 'Gym';
+      },
       min: [1, 'Reps should be positive.'],
     },
   },

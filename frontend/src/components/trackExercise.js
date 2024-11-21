@@ -56,23 +56,50 @@ const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
-    duration: 0,
+    duration: '',
     date: new Date(),
-    distance: 0,
+    distance: '',
     muscleGroup: '',
     strengthExercise: '',
-    reps: 0,
+    reps: '',
   });
   const [message, setMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const [errors, setErrors] = useState([]);
 
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    const dataToSubmit = {
+    // Create a copy of the state and only include relevant fields
+    const {
+      exerciseType,
+      description,
+      duration,
+      date,
+      distance,
+      muscleGroup,
+      strengthExercise,
+      reps,
+    } = state;
+    let dataToSubmit = {
       username: currentUser,
-      ...state,
+      exerciseType,
+      description,
+      duration,
+      date,
     };
+
+    // Add fields conditionally based on exercise type
+    if (
+      exerciseType === 'Running' ||
+      exerciseType === 'Cycling' ||
+      exerciseType === 'Swimming'
+    ) {
+      dataToSubmit = { ...dataToSubmit, distance };
+    }
+    if (exerciseType === 'Gym') {
+      dataToSubmit = { ...dataToSubmit, muscleGroup, strengthExercise, reps };
+    }
 
     try {
       const response = await trackExercise(dataToSubmit);
@@ -86,6 +113,7 @@ const TrackExercise = ({ currentUser }) => {
         distance: '',
         muscleGroup: '',
         strengthExercise: '',
+        reps: '',
       });
 
       setMessage('Activity logged successfully! Well done!');
@@ -101,7 +129,7 @@ const TrackExercise = ({ currentUser }) => {
       if (error.response?.data?.errors) {
         setErrors(error.response.data.errors); // Display validation errors
       } else {
-        setMessage('There was an error logging your activity.');
+        setErrorMessage('There was an error logging your activity.');
       }
     }
   };
@@ -214,6 +242,7 @@ const TrackExercise = ({ currentUser }) => {
             <Form.Control
               type='number'
               value={state.distance}
+              required
               onChange={(e) => setState({ ...state, distance: e.target.value })}
             />
           </Form.Group>
@@ -233,6 +262,7 @@ const TrackExercise = ({ currentUser }) => {
             <Form.Control
               type='number'
               value={state.distance}
+              required
               onChange={(e) => setState({ ...state, distance: e.target.value })}
             />
           </Form.Group>
@@ -248,6 +278,7 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Control
                 as='select'
                 value={state.muscleGroup}
+                required
                 onChange={handleMuscleGroupChange}
               >
                 <option value=''>Select Muscle Group</option>
@@ -268,6 +299,7 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Control
                 as='select'
                 value={state.exercise}
+                required
                 onChange={handleStrengthExerciseChange}
               >
                 <option value=''>Select Strength Exercise</option>
@@ -291,6 +323,7 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Control
                 type='number'
                 value={state.reps}
+                required
                 onChange={(e) => setState({ ...state, reps: e.target.value })}
               />
             </Form.Group>
@@ -303,6 +336,7 @@ const TrackExercise = ({ currentUser }) => {
         )}
       </Form>
       {message && <p style={{ color: 'green' }}>{message}</p>}
+      {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
       {errors.length > 0 && (
         <ul>
           {errors.map((error, index) => (
