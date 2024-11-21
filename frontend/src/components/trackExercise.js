@@ -64,6 +64,7 @@ const TrackExercise = ({ currentUser }) => {
     reps: 0,
   });
   const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState([]);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -88,9 +89,20 @@ const TrackExercise = ({ currentUser }) => {
       });
 
       setMessage('Activity logged successfully! Well done!');
+      setErrors([]); // Clear any previous errors
       setTimeout(() => setMessage(''), 2000);
     } catch (error) {
-      console.error('There was an error logging your activity!', error);
+      console.error(
+        'There was an error logging your activity!',
+        //error.response.data.errors
+        error
+      );
+
+      if (error.response?.data?.errors) {
+        setErrors(error.response.data.errors); // Display validation errors
+      } else {
+        setMessage('There was an error logging your activity.');
+      }
     }
   };
 
@@ -291,6 +303,15 @@ const TrackExercise = ({ currentUser }) => {
         )}
       </Form>
       {message && <p style={{ color: 'green' }}>{message}</p>}
+      {errors.length > 0 && (
+        <ul>
+          {errors.map((error, index) => (
+            <li key={index} style={{ color: 'red' }}>
+              {error.message}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 };
