@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Exercise = require('../models/exercise.model');
+const mongoose = require('mongoose');
 
 // GET: Retrieve all exercises
 router.get('/', async (req, res) => {
@@ -54,6 +55,14 @@ router.post('/add', async (req, res) => {
 
 // GET: Retrieve an exercise by ID
 router.get('/:id', async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid exercise ID' });
+  }
+
+  // The above ensures that the ID is a valid MongoDB ID before querying the database.
+  // From a security perspective, this is important because it prevents attackers from sending invalid requests to the server,
+  // like a query that could expose sensitive data or data that is not theirs.
+
   try {
     const exercise = await Exercise.findById(req.params.id);
     if (!exercise) {
@@ -68,6 +77,10 @@ router.get('/:id', async (req, res) => {
 
 // DELETE: Delete an exercise by ID
 router.delete('/:id', async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid exercise ID' });
+  }
+
   try {
     const deletedExercise = await Exercise.findByIdAndDelete(req.params.id);
     if (!deletedExercise) {
@@ -82,6 +95,10 @@ router.delete('/:id', async (req, res) => {
 
 // PUT: Update an exercise by ID
 router.put('/update/:id', async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({ error: 'Invalid exercise ID' });
+  }
+
   try {
     const { username, description, duration, date } = req.body;
 
