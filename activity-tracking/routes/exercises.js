@@ -2,6 +2,35 @@ const express = require('express');
 const router = express.Router();
 const Exercise = require('../models/exercise.model');
 const mongoose = require('mongoose');
+const Joi = require('joi');
+
+const exerciseSchema = Joi.object({
+  username: Joi.string().required(),
+  exerciseType: Joi.string()
+    .valid('Running', 'Cycling', 'Swimming', 'Gym', 'Other')
+    .required(),
+  description: Joi.string().optional().allow(''),
+  duration: Joi.number().integer().min(1).required(),
+  date: Joi.date().required(),
+  distance: Joi.number().when('exerciseType', {
+    is: Joi.string().valid('Running', 'Cycling', 'Swimming'),
+    then: Joi.number().min(1).required(),
+    otherwise: Joi.forbidden(),
+  }),
+  strengthExercise: Joi.string().when('exerciseType', {
+    is: 'Gym',
+    then: Joi.string().required(),
+    otherwise: Joi.forbidden(),
+  }),
+  reps: Joi.number()
+    .integer()
+    .min(1)
+    .when('exerciseType', {
+      is: 'Gym',
+      then: Joi.number().integer().min(1).required(),
+      otherwise: Joi.forbidden(), // or should this be Joi.forbidden()?
+    }),
+});
 
 // GET: Retrieve all exercises
 router.get('/', async (req, res) => {
@@ -15,30 +44,23 @@ router.get('/', async (req, res) => {
 
 // POST: Add a new exercise
 router.post('/add', async (req, res) => {
-  console.log(req.body);
-  try {
-    const {
-      username,
-      exerciseType,
-      description,
-      duration,
-      date,
-      distance,
-      strengthExercise,
-      reps,
-    } = req.body;
-
-    const newExercise = new Exercise({
-      username,
-      exerciseType,
-      description,
-      duration: Number(duration),
-      date: Date.parse(date),
-      distance,
-      strengthExercise,
-      reps,
+  // Validate request using Joi first
+  const { error, value } = exerciseSchema.validate(req.body, {
+    stripUnknown: true,
+    abortEarly: false,
+  });
+  if (error) {
+    console.log('Joi Validation Error:', error.details);
+    return res.status(400).json({
+      errors: error.details.map((err) => ({
+        field: err.path.join('.'),
+        message: err.message,
+      })),
     });
+  }
 
+  try {
+    const newExercise = new Exercise(value);
     await newExercise.save();
     res.json({ message: 'Exercise added!' });
   } catch (error) {
@@ -49,6 +71,10 @@ router.post('/add', async (req, res) => {
         message: err.message,
       }));
       return res.status(400).json({ errors });
+    } else {
+      res
+        .status(500)
+        .json({ error: 'An error occurred while adding the exercise' });
     }
   }
 });
