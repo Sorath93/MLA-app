@@ -2,13 +2,16 @@ package com.authservice.auth;
 
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.authservice.auth.exceptions.DuplicateUserException;
 import com.authservice.auth.exceptions.InvalidCredentialsException;
+import com.authservice.auth.exceptions.InvalidRegisterCredentialsException;
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
 import com.authservice.auth.service.AuthService;
@@ -45,10 +48,10 @@ public class AuthServiceTests {
 
             when(userRepository.existsByUsername(user.getUsername())).thenReturn(false);
 
-            final InvalidCredentialsException expectedException = new InvalidCredentialsException(
+            final InvalidRegisterCredentialsException expectedException = new InvalidRegisterCredentialsException(
                 "Password must be at least 8 characters long, contain a number, and a special character.");
 
-            final InvalidCredentialsException result = Assertions.assertThrows(
+            final InvalidRegisterCredentialsException result = assertThrows(
                 expectedException.getClass(), () -> authService.registerUser(user));
 
             assertEquals(expectedException.getMessage(), result.getMessage());
@@ -67,7 +70,7 @@ public class AuthServiceTests {
             final DuplicateUserException expectedException = new DuplicateUserException(
                 "User already exists - please log in");
 
-            final DuplicateUserException result = Assertions.assertThrows(
+            final DuplicateUserException result = assertThrows(
                 expectedException.getClass(), () -> authService.registerUser(user));
 
             assertEquals(expectedException.getMessage(), result.getMessage());
@@ -94,22 +97,25 @@ public class AuthServiceTests {
     class AuthenticateUser {
 
         @Test
-        public void shouldReturnExceptionWhenInvalidPasswordProvided() {
-            User user = new User();
-            user.setUsername("testuser");
-            user.setPassword("test12"); // Invalid password (too short)
+        void shouldThrowInvalidCredentialsExceptionWhenPasswordIsIncorrect() {
 
-            when(userRepository.findByUsername(user.getUsername())).thenReturn(new User());
-            when(passwordEncoder.matches(user.getPassword(), "")).thenReturn(false);
-            final InvalidCredentialsException expectedException = new InvalidCredentialsException(
-                "Invalid username or password");
+            User validUser = new User();
+            validUser.setUsername("testuser");
+            validUser.setPassword("encodedPassword");
+            validUser.setFailedAttempts(0);
+            // Arrange
+            when(userRepository.findByUsername("testuser")).thenReturn(validUser);
+            when(passwordEncoder.matches("wrongPassword", "encodedPassword")).thenReturn(false);
 
-            final InvalidCredentialsException result = Assertions.assertThrows(
-                expectedException.getClass(), () -> authService.authenticateUser(user));
+            // Act & Assert
+            InvalidCredentialsException exception = assertThrows(InvalidCredentialsException.class, () -> {
+                authService.authenticateUser(validUser);
+            });
 
-            assertEquals(expectedException.getMessage(), result.getMessage());
-
+            assertEquals("Invalid username or password. You have 2 attempts remaining", exception.getMessage());
+            verify(userRepository, times(1)).save(validUser); // Verify that failed attempts were incremented
         }
+
 
         @Test
         public void shouldReturnOKAndAuthenticateUserWhenValidUsernameAndPasswordProvided() throws Exception {
