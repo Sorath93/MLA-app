@@ -7,12 +7,10 @@ import org.springframework.http.HttpStatus;
 public class DownstreamException extends RuntimeException {
 
     private final HttpStatus httpStatusCode;
-    private final String errorCode;
 
-    public DownstreamException(final HttpStatus status, final ErrorCode errorCode, final String message) {
+    public DownstreamException(final HttpStatus status, final String message) {
         super(message);
         httpStatusCode = status;
-        this.errorCode = errorCode.getCode();
     }
 
 }
