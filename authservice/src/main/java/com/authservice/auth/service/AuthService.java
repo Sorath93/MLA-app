@@ -1,7 +1,5 @@
 package com.authservice.auth.service;
 
-
-
 import com.authservice.auth.exceptions.InvalidCredentialsException;
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
