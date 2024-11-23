@@ -17,6 +17,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .cors().and() // Enable CORS (configure this based on your requirements)
                 .csrf().disable() // Disable CSRF (enable and configure this in production)
                 .authorizeRequests()
+                .antMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .antMatchers("/api/auth/signup", "/api/auth/login").permitAll() // Public access to signup and login
                 .anyRequest().authenticated() // All other requests need authentication
                 .and()
