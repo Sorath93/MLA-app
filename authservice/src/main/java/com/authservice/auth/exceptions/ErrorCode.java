@@ -1,4 +1,4 @@
-package com.authservice.auth;
+package com.authservice.auth.exceptions;
 
 import lombok.Getter;
 
@@ -6,7 +6,8 @@ import lombok.Getter;
 public enum ErrorCode {
     INTERNAL_ERROR(0),
     INVALID_CREDENTIALS(1),
-    BAD_REQUEST(2);
+    DUPLICATE_USER(2),
+    BAD_REQUEST(3);
 
     private final String code;
 

@@ -1,6 +1,6 @@
 package com.authservice.auth.exceptions;
 
-import static com.authservice.auth.ErrorCode.INVALID_CREDENTIALS;
+import static com.authservice.auth.exceptions.ErrorCode.INVALID_CREDENTIALS;
 import static org.springframework.http.HttpStatus.FORBIDDEN;
 
 public class InvalidCredentialsException extends DownstreamException {

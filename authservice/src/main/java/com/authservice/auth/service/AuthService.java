@@ -1,5 +1,6 @@
 package com.authservice.auth.service;
 
+import com.authservice.auth.exceptions.DuplicateUserException;
 import com.authservice.auth.exceptions.InvalidCredentialsException;
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
@@ -21,11 +22,11 @@ public class AuthService {
 
     public ResponseEntity<?> registerUser(User user) {
         if (userRepository.existsByUsername(user.getUsername())) {
-            return ResponseEntity.badRequest().body("User already exists - please log in");
+            throw new DuplicateUserException("User already exists - please log in");
         }
 
         if (!isPasswordValid(user.getPassword())) {
-            return ResponseEntity.badRequest().body("Password must be at least 8 characters long, contain a number, and a special character.");
+            throw new InvalidCredentialsException("Password must be at least 8 characters long, contain a number, and a special character.");
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));

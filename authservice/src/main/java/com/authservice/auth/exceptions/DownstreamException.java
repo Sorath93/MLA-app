@@ -1,6 +1,5 @@
 package com.authservice.auth.exceptions;
 
-import com.authservice.auth.ErrorCode;
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
