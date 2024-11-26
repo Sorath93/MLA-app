@@ -9,10 +9,9 @@ const port = process.env.PORT || 5300;
 const uri = process.env.MONGODB_URI;
 const mongoUri = process.env.MONGODB_URI || config.mongoUri; // Fallback to config if env var is not set
 const mongoDb = config.mongoDB;
-
-
 const promClient = require('prom-client');
 require('dotenv').config();
+
 
 // Middleware setup
 app.use(cors());
@@ -30,7 +29,7 @@ const connection = mongoose.connection;
 
 // Event listener for MongoDB connection errors
 connection.on('error', (error) => {
-  console.error("MongoDB connection error:", error);
+  console.error('MongoDB connection error:', error);
 });
 
 // Create a Registry to register the metrics
@@ -65,4 +64,4 @@ app.listen(port, () => {
   console.log(`Server is running on port: ${port}`);
 });
 
-module.exports = app;  
+module.exports = app;
