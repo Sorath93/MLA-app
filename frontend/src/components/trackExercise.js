@@ -67,6 +67,22 @@ const TrackExercise = ({ currentUser }) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [errors, setErrors] = useState([]);
 
+  const resetForm = (exerciseType) => {
+    setState({
+      exerciseType,
+      description: '',
+      duration: '',
+      date: new Date(),
+      distance: '',
+      muscleGroup: '',
+      strengthExercise: '',
+      reps: '',
+    });
+    setErrorMessage('');
+    setErrors([]);
+    setMessage('');
+  };
+
   const onSubmit = async (e) => {
     e.preventDefault();
 
@@ -89,7 +105,7 @@ const TrackExercise = ({ currentUser }) => {
       date,
     };
 
-    // Add fields conditionally based on exercise type
+    // Submit fields conditionally based on exercise type
     if (
       exerciseType === 'Running' ||
       exerciseType === 'Cycling' ||
@@ -108,7 +124,7 @@ const TrackExercise = ({ currentUser }) => {
       setState({
         exerciseType: '',
         description: '',
-        duration: 0,
+        duration: '',
         date: new Date(),
         distance: '',
         muscleGroup: '',
@@ -165,31 +181,31 @@ const TrackExercise = ({ currentUser }) => {
         <div style={{ marginBottom: '20px' }}>
           <IconButton
             color={state.exerciseType === 'Running' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Running' })}
+            onClick={() => resetForm('Running')}
           >
             <DirectionsRunIcon fontSize='large' />
           </IconButton>
           <IconButton
             color={state.exerciseType === 'Cycling' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Cycling' })}
+            onClick={() => resetForm('Cycling')}
           >
             <BikeIcon fontSize='large' />
           </IconButton>
           <IconButton
             color={state.exerciseType === 'Swimming' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Swimming' })}
+            onClick={() => resetForm('Swimming')}
           >
             <PoolIcon fontSize='large' />
           </IconButton>
           <IconButton
             color={state.exerciseType === 'Gym' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Gym' })}
+            onClick={() => resetForm('Gym')}
           >
             <FitnessCenterIcon fontSize='large' />
           </IconButton>
           <IconButton
             color={state.exerciseType === 'Other' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Other' })}
+            onClick={() => resetForm('Other')}
           >
             <OtherIcon fontSize='large' />
           </IconButton>
