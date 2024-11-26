@@ -17,6 +17,7 @@ import Signup from "./components/signup";
 import Journal from "./components/journal";
 import logo from "./img/CFG_logo.png"; // Update the path to your logo file
 import Goals from "./components/goals";
+import CreateGoal from "./components/create-goal";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -106,6 +107,17 @@ function App() {
                   <Goals currentUser={currentUser} />
                 ) : (
                   <Navigate to="/login" />
+                )
+              }
+            />
+
+            <Route
+              path="/create-goal"
+              element={
+                isLoggedIn ? (
+                  <CreateGoal currentUser={currentUser} />
+                ) : (
+                  <Login onLogin={handleLogin} />
                 )
               }
             />

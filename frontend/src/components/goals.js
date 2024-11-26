@@ -5,8 +5,11 @@ import Form from "react-bootstrap/Form";
 import moment from "moment";
 import "./journal.css";
 import config from "../config";
+import { useNavigate } from "react-router-dom";
 
 const Goals = ({ currentUser }) => {
+  const navigate = useNavigate();
+
   const [startDate, setStartDate] = useState(moment().startOf("week").toDate());
   const [endDate, setEndDate] = useState(moment().endOf("week").toDate());
   const [exercises, setExercises] = useState([]);
@@ -49,6 +52,11 @@ const Goals = ({ currentUser }) => {
     setEndDate(moment(endDate).add(1, "weeks").endOf("week").toDate());
   };
 
+  const goToCreateGoalPage = () => {
+    console.log("Redirecting to create a goal page");
+    navigate("/create-goal");
+  };
+
   return (
     <div className="journal-container">
       <h4>Weekly Goals</h4>
@@ -68,7 +76,9 @@ const Goals = ({ currentUser }) => {
             width: "25%",
           }}
         >
-          <Button className="button-small">Create a new goal</Button>
+          <Button className="button-small" onClick={goToCreateGoalPage}>
+            Create a new goal
+          </Button>
           <Button className="button-small">Clear all goals</Button>
         </div>
       </div>
