@@ -232,6 +232,7 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Label>Duration (in minutes):</Form.Label>
               <Form.Control
                 type='number'
+                min='0'
                 required
                 value={state.duration}
                 onChange={(e) =>
@@ -257,6 +258,7 @@ const TrackExercise = ({ currentUser }) => {
             <Form.Label>Distance (km):</Form.Label>
             <Form.Control
               type='number'
+              min='0'
               value={state.distance}
               required
               onChange={(e) => setState({ ...state, distance: e.target.value })}
@@ -278,6 +280,7 @@ const TrackExercise = ({ currentUser }) => {
             <Form.Control
               type='number'
               value={state.distance}
+              min='0'
               required
               onChange={(e) => setState({ ...state, distance: e.target.value })}
             />
@@ -338,6 +341,7 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Label>Reps:</Form.Label>
               <Form.Control
                 type='number'
+                min='0'
                 value={state.reps}
                 required
                 onChange={(e) => setState({ ...state, reps: e.target.value })}
