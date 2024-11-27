@@ -47,6 +47,12 @@ def add_goal():
     except Exception as e:
         return jsonify({"error": e}), 500
 
+# Delete a schedule item from a goal
+#@app.route("/goals/id:<int:goal_id>/schedule/day:<str:day>", methods=["DELETE"])
+#def delete_schedule_item(goal_id: int, day: str):
+#    db.goals.update_one({"id": goal_id}, {"$pull": {"schedule": {"day": day}}})
+#    return jsonify({"message": "Schedule item for day {} in goal {} deleted".format(day, goal_id)}), 200
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000)
 
