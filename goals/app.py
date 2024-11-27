@@ -35,6 +35,18 @@ def create_example_goal():
     db.example_goals.insert_one(example_goal)
     return jsonify({"message": "Goal created successfully"}), 201
 
+# Submit a goal
+@app.route("/goals/add", methods=["POST"])
+def add_goal():
+    try:
+        goal = Goal(**request.json)
+        db.goals.insert_one(goal.dict())
+        return jsonify({"message": "Goal added successfully"}), 201
+    except ValidationError as e: # This is a Pydantic error
+        return jsonify({"error": e.errors()}), 422
+    except Exception as e:
+        return jsonify({"error": e}), 500
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000)
 
