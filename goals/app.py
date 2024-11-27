@@ -1,6 +1,8 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from dotenv import load_dotenv
 from pymongo import MongoClient
+from pydantic import BaseModel, ValidationError, StrictBool
+from typing import List
 import os
 
 app = Flask(__name__)
@@ -12,6 +14,15 @@ mongo_db = os.getenv('MONGO_DB')
 client = MongoClient(mongo_uri)
 db = client[mongo_db]
 
+class ScheduleItem(BaseModel):
+    day: str
+    completed: StrictBool
+
+class Goal(BaseModel):
+    user: str
+    name: str
+    exercise_type: str
+    schedule: List[ScheduleItem]
 
 @app.route("/health", methods=["GET"])
 def health_check():
