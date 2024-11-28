@@ -1,6 +1,7 @@
 package com.authservice.auth.service;
 
-
+import com.authservice.auth.exceptions.DuplicateUserException;
+import com.authservice.auth.exceptions.InvalidCredentialsException;
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,11 +22,11 @@ public class AuthService {
 
     public ResponseEntity<?> registerUser(User user) {
         if (userRepository.existsByUsername(user.getUsername())) {
-            return ResponseEntity.badRequest().body("User already exists - please log in");
+            throw new DuplicateUserException("User already exists - please log in");
         }
 
         if (!isPasswordValid(user.getPassword())) {
-            return ResponseEntity.badRequest().body("Password must be at least 8 characters long, contain a number, and a special character.");
+            throw new InvalidCredentialsException("Password must be at least 8 characters long, contain a number, and a special character.");
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
@@ -39,7 +40,7 @@ public class AuthService {
         if (existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
             return ResponseEntity.ok("User authenticated");
         } else {
-            return ResponseEntity.status(401).body("Invalid credentials");
+            throw new InvalidCredentialsException("Invalid username or password");
         }
     }
 
