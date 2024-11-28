@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Button } from "react-bootstrap";
 import Form from "react-bootstrap/Form";
-import moment from "moment";
 import "./journal.css";
 import { useNavigate } from "react-router-dom";
 
