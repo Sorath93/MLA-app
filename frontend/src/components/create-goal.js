@@ -14,6 +14,16 @@ const CreateGoal = ({ currentUser }) => {
   const [endDate, setEndDate] = useState(moment().endOf("week").toDate());
   const [exercises, setExercises] = useState([]);
 
+  const days = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+  ];
+
   const goals = ["Goal 1", "Goal 2", "Goal 3"];
 
   const fetchExercises = async () => {
@@ -40,21 +50,8 @@ const CreateGoal = ({ currentUser }) => {
     fetchExercises();
   }, [currentUser, startDate, endDate]);
 
-  const goToPreviousWeek = () => {
-    setStartDate(
-      moment(startDate).subtract(1, "weeks").startOf("week").toDate()
-    );
-    setEndDate(moment(endDate).subtract(1, "weeks").endOf("week").toDate());
-  };
-
-  const goToNextWeek = () => {
-    setStartDate(moment(startDate).add(1, "weeks").startOf("week").toDate());
-    setEndDate(moment(endDate).add(1, "weeks").endOf("week").toDate());
-  };
-
-  const goToCreateGoalPage = () => {
-    console.log("Redirecting to create a goal page");
-    navigate("/create-goal");
+  const saveGoal = () => {
+    navigate("/goals");
   };
 
   return (
@@ -71,19 +68,19 @@ const CreateGoal = ({ currentUser }) => {
           <Form.Label>Exercise</Form.Label>
           <Form.Control placeholder="Enter an exercise" />
         </Form.Group>
-        <Form.Group className="mb-3 w" controlId="formBasicCheckbox">
-          <Form.Text className="text-muted">
+        <Form.Group className="mb-3" controlId="formBasicCheckbox">
+          <Form.Text className="text-muted mb-3">
             Choose what days you would like to work towards your goal
           </Form.Text>
-          <Form.Check type="checkbox" label="Monday" />
-          <Form.Check type="checkbox" label="Tuesday" />
-          <Form.Check type="checkbox" label="Wednesday" />
-          <Form.Check type="checkbox" label="Thursday" />
-          <Form.Check type="checkbox" label="Friday" />
-          <Form.Check type="checkbox" label="Saturday" />
-          <Form.Check type="checkbox" label="Sunday" />
+
+          {days &&
+            days.map((day, index) => (
+              <div style={{ width: 5 }}>
+                <Form.Check type="checkbox" label={day} index={index} />
+              </div>
+            ))}
         </Form.Group>
-        <Button variant="primary" type="submit">
+        <Button variant="primary" type="submit" onClick={saveGoal}>
           Save goal
         </Button>
       </Form>

@@ -48,7 +48,7 @@ const TrackExercise = ({ currentUser }) => {
 
   return (
     <div>
-      <h3>TEST 1 Track exercise</h3>
+      <h3>Track exercise</h3>
       <Form onSubmit={onSubmit} style={{ maxWidth: "400px", margin: "auto" }}>
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>

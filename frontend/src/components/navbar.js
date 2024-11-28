@@ -54,7 +54,7 @@ const NavbarComponent = ({ onLogout }) => {
               className="custom-nav-link"
               onClick={() => onNavigate("Goals")}
             >
-              Goals Overview
+              Goals
             </Nav.Link>
             <Nav.Link className="custom-nav-link" onClick={onLogout}>
               Logout
