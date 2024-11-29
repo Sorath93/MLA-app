@@ -8,6 +8,14 @@ import os
 app = Flask(__name__)
 
 load_dotenv()
+
+def get_db():
+    mongo_uri = os.getenv('MONGO_URI')
+    mongo_db = os.getenv('MONGO_DB')
+    client = MongoClient(mongo_uri)
+    db = client[mongo_db]
+    return db
+
 mongo_uri = os.getenv('MONGO_URI')
 mongo_db = os.getenv('MONGO_DB')
 
@@ -31,6 +39,7 @@ def health_check():
 # Example route to insert a goal
 @app.route("/example", methods=["POST"])
 def create_example_goal():
+    db = get_db()
     example_goal = {"title": "Example Goal", "completed": False}
     db.example_goals.insert_one(example_goal)
     return jsonify({"message": "Goal created successfully"}), 201
@@ -39,13 +48,14 @@ def create_example_goal():
 @app.route("/goals/add", methods=["POST"])
 def add_goal():
     try:
+        db = get_db()
         goal = Goal(**request.json)
-        db.goals.insert_one(goal.dict())
+        db.goals.insert_one(goal.model_dump())
         return jsonify({"message": "Goal added successfully"}), 201
     except ValidationError as e: # This is a Pydantic error
         return jsonify({"error": e.errors()}), 422
     except Exception as e:
-        return jsonify({"error": e}), 500
+        return jsonify({"error": str(e)}), 500
 
 # Delete a schedule item from a goal
 #@app.route("/goals/id:<int:goal_id>/schedule/day:<str:day>", methods=["DELETE"])
