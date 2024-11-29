@@ -3,7 +3,7 @@ name: Deploy to Frontend Docker Hub
 on:
   pull_request:
     paths:
-      - 'frontend/**'
+      - "frontend/**"
     types:
       - closed
     branches:
