@@ -1,27 +1,15 @@
 name: Deploy Analytics to Docker Hub
 
 on:
-  push:
-    branches:
-      - add-e2e-to-pipelines
   pull_request:
     paths:
-      - "analytics/**"
+      - 'analytics/**'
     types:
       - closed
     branches:
       - main
 
 jobs:
-  cypress-run:
-    runs-on: ubuntu-22.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node.js environment
-        uses: actions/setup-node@v4.1.0
-      - name: Cypress run
-        uses: cypress-io/github-action@v6
   build:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
