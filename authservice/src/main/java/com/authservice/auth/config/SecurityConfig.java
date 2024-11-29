@@ -18,10 +18,10 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .csrf().disable() // Disable CSRF (enable and configure this in production)
                 .authorizeRequests()
                 .antMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                .antMatchers("/api/auth/signup", "/api/auth/login").permitAll() // Public access to signup and login
+                .antMatchers("/api/auth/signup", "/api/auth/login", "/actuator/prometheus").permitAll() // Public access to signup and login
                 .anyRequest().authenticated() // All other requests need authentication
                 .and()
-                .httpBasic();
+                .httpBasic().disable();
     }
 
     @Bean
