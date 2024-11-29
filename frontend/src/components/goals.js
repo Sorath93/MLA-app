@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { Button } from 'react-bootstrap';
-import Form from 'react-bootstrap/Form';
-import './goals.css';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from "react";
+import { Button } from "react-bootstrap";
+import Form from "react-bootstrap/Form";
+import "./journal.css";
+import { useNavigate } from "react-router-dom";
 
 const Goals = ({ currentUser }) => {
   const navigate = useNavigate();
@@ -10,40 +10,60 @@ const Goals = ({ currentUser }) => {
   const [exercises, setExercises] = useState([]);
 
   const goals = [
-    'Do a morning run twice a week',
-    'Weightlifting after work ',
-    'Go to a weekend yoga class',
+    "Do a morning run twice a week",
+    "Weightlifting after work ",
+    "Go to a weekend yoga class",
   ];
 
   const goToCreateGoalPage = () => {
-    console.log('Redirecting to create a goal page');
-    navigate('/create-goal');
+    console.log("Redirecting to create a goal page");
+    navigate("/create-goal");
   };
 
   const goToGoalPage = () => {
-    console.log('Redirecting to goal page');
-    navigate('/goal');
+    console.log("Redirecting to goal page");
+    navigate("/goal");
   };
 
   return (
-    <div className='goals-container'>
+    <div className="journal-container">
       <h4>Weekly Goals</h4>
       <br></br>
-      <div className='outer-button-container'>
-        <div className='inner-button-container'>
-          <Button className='button-small' onClick={goToCreateGoalPage}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          marginBottom: "20px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "15px",
+            width: "25%",
+          }}
+        >
+          <Button className="button-small" onClick={goToCreateGoalPage}>
             Create a new goal
           </Button>
-          <Button className='button-small'>Clear all goals</Button>
+          <Button className="button-small">Clear all goals</Button>
         </div>
       </div>
       <ul>
         {goals && goals.length > 0 ? (
           goals.map((goal, index) => (
-            <li key={index} className='exercise-journal-data'>
-              <div className='checkbox-container'>
-                <Form.Check type='checkbox' id={index} label={goal} />
-                <Button className='button-small' onClick={goToGoalPage}>
+            <li key={index} className="exercise-journal-data">
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignContent: "center",
+                }}
+              >
+                <Form.Check type="checkbox" id={index} label={goal} />
+                <Button className="button-small" onClick={goToGoalPage}>
                   Go to goal
                 </Button>
               </div>
