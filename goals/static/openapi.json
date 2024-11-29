@@ -1,0 +1,59 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Goals API",
+    "version": "1.0.0",
+    "description": "An API to manage goals"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "responses": {
+          "200": {
+            "description": "Health check passed"
+          }
+        }
+      }
+    },
+    "/goals/add": {
+      "post": {
+        "summary": "Add a New Goal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user": { "type": "string" },
+                  "name": { "type": "string" },
+                  "exercise_type": { "type": "string" },
+                  "schedule": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "day": { "type": "string" },
+                        "completed": { "type": "boolean" }
+                      }
+                    }
+                  }
+                },
+                "required": ["user", "name", "exercise_type", "schedule"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Goal added successfully"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    }
+  }
+}

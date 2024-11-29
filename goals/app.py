@@ -1,4 +1,5 @@
 from flask import Flask, jsonify, request
+from flask_swagger_ui import get_swaggerui_blueprint
 from dotenv import load_dotenv
 from pymongo import MongoClient
 from pydantic import BaseModel, ValidationError, StrictBool
@@ -6,6 +7,11 @@ from typing import List
 import os
 
 app = Flask(__name__)
+
+SWAGGER_URL = "/docs" # URL for exposing Swagger UI (without trailing '/')
+API_URL = "/static/openapi.json"
+swaggerui_blueprint = get_swaggerui_blueprint(SWAGGER_URL, API_URL)
+app.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
 
 load_dotenv()
 
