@@ -56,22 +56,66 @@ const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
-    duration: 0,
+    duration: '',
     date: new Date(),
-    distance: 0,
+    distance: '',
     muscleGroup: '',
     strengthExercise: '',
-    reps: 0,
+    reps: '',
   });
   const [message, setMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [errors, setErrors] = useState([]);
+
+  const resetForm = (exerciseType) => {
+    setState({
+      exerciseType,
+      description: '',
+      duration: '',
+      date: new Date(),
+      distance: '',
+      muscleGroup: '',
+      strengthExercise: '',
+      reps: '',
+    });
+    setErrorMessage('');
+    setErrors([]);
+    setMessage('');
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
 
-    const dataToSubmit = {
+    // Create a copy of the state and only include relevant fields
+    const {
+      exerciseType,
+      description,
+      duration,
+      date,
+      distance,
+      muscleGroup,
+      strengthExercise,
+      reps,
+    } = state;
+    let dataToSubmit = {
       username: currentUser,
-      ...state,
+      exerciseType,
+      description,
+      duration,
+      date,
     };
+
+    // Submit fields conditionally based on exercise type
+    if (
+      exerciseType === 'Running' ||
+      exerciseType === 'Cycling' ||
+      exerciseType === 'Swimming'
+    ) {
+      dataToSubmit = { ...dataToSubmit, distance };
+    }
+    if (exerciseType === 'Gym') {
+      dataToSubmit = { ...dataToSubmit, muscleGroup, strengthExercise, reps };
+    }
 
     try {
       const response = await trackExercise(dataToSubmit);
@@ -80,17 +124,29 @@ const TrackExercise = ({ currentUser }) => {
       setState({
         exerciseType: '',
         description: '',
-        duration: 0,
+        duration: '',
         date: new Date(),
         distance: '',
         muscleGroup: '',
         strengthExercise: '',
+        reps: '',
       });
 
       setMessage('Activity logged successfully! Well done!');
+      setErrors([]); // Clear any previous errors
       setTimeout(() => setMessage(''), 2000);
     } catch (error) {
-      console.error('There was an error logging your activity!', error);
+      console.error(
+        'There was an error logging your activity!',
+        //error.response.data.errors
+        error
+      );
+
+      if (error.response?.data?.errors) {
+        setErrors(error.response.data.errors); // Display validation errors
+      } else {
+        setErrorMessage('There was an error logging your activity.');
+      }
     }
   };
 
@@ -125,31 +181,31 @@ const TrackExercise = ({ currentUser }) => {
         <div style={{ marginBottom: '20px' }}>
           <IconButton
             color={state.exerciseType === 'Running' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Running' })}
+            onClick={() => resetForm('Running')}
           >
             <DirectionsRunIcon fontSize='large' />
           </IconButton>
           <IconButton
             color={state.exerciseType === 'Cycling' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Cycling' })}
+            onClick={() => resetForm('Cycling')}
           >
             <BikeIcon fontSize='large' />
           </IconButton>
           <IconButton
             color={state.exerciseType === 'Swimming' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Swimming' })}
+            onClick={() => resetForm('Swimming')}
           >
             <PoolIcon fontSize='large' />
           </IconButton>
           <IconButton
             color={state.exerciseType === 'Gym' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Gym' })}
+            onClick={() => resetForm('Gym')}
           >
             <FitnessCenterIcon fontSize='large' />
           </IconButton>
           <IconButton
             color={state.exerciseType === 'Other' ? 'primary' : 'default'}
-            onClick={() => setState({ ...state, exerciseType: 'Other' })}
+            onClick={() => resetForm('Other')}
           >
             <OtherIcon fontSize='large' />
           </IconButton>
@@ -176,6 +232,7 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Label>Duration (in minutes):</Form.Label>
               <Form.Control
                 type='number'
+                min='0'
                 required
                 value={state.duration}
                 onChange={(e) =>
@@ -201,7 +258,9 @@ const TrackExercise = ({ currentUser }) => {
             <Form.Label>Distance (km):</Form.Label>
             <Form.Control
               type='number'
+              min='0'
               value={state.distance}
+              required
               onChange={(e) => setState({ ...state, distance: e.target.value })}
             />
           </Form.Group>
@@ -221,6 +280,8 @@ const TrackExercise = ({ currentUser }) => {
             <Form.Control
               type='number'
               value={state.distance}
+              min='0'
+              required
               onChange={(e) => setState({ ...state, distance: e.target.value })}
             />
           </Form.Group>
@@ -236,6 +297,7 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Control
                 as='select'
                 value={state.muscleGroup}
+                required
                 onChange={handleMuscleGroupChange}
               >
                 <option value=''>Select Muscle Group</option>
@@ -256,6 +318,7 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Control
                 as='select'
                 value={state.exercise}
+                required
                 onChange={handleStrengthExerciseChange}
               >
                 <option value=''>Select Strength Exercise</option>
@@ -278,7 +341,9 @@ const TrackExercise = ({ currentUser }) => {
               <Form.Label>Reps:</Form.Label>
               <Form.Control
                 type='number'
+                min='0'
                 value={state.reps}
+                required
                 onChange={(e) => setState({ ...state, reps: e.target.value })}
               />
             </Form.Group>
@@ -291,6 +356,16 @@ const TrackExercise = ({ currentUser }) => {
         )}
       </Form>
       {message && <p style={{ color: 'green' }}>{message}</p>}
+      {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
+      {errors.length > 0 && (
+        <ul>
+          {errors.map((error, index) => (
+            <li key={index} style={{ color: 'red' }}>
+              {error.message}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 };
