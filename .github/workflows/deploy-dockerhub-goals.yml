@@ -1,12 +1,6 @@
 name: Deploy Goals to Docker Hub
 
 on:
-  push:
-    paths:
-      - 'goals/**'
-    branches:
-      - goals-ci-cd
-
   pull_request:
     paths:
       - 'goals/**'
@@ -24,7 +18,7 @@ jobs:
           echo The PR was merged
       - name: Checkout code
         uses: actions/checkout@v2
-    
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
