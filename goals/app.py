@@ -34,7 +34,7 @@ class ScheduleItem(BaseModel):
 
 class Goal(BaseModel):
     user: str
-    name: str
+    goal_name: str
     exercise_type: str
     schedule: List[ScheduleItem]
 

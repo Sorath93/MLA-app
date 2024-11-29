@@ -33,7 +33,7 @@ class AddGoalTestCase(unittest.TestCase):
         # Mock data for a valid goal
         goal_data = {
             "user": "test_user",
-            "name": "Test Goal",
+            "goal_name": "Test Goal",
             "exercise_type": "Running",
             "schedule": [
                 {"day": "monday", "completed": True},
@@ -65,7 +65,7 @@ class AddGoalTestCase(unittest.TestCase):
 
         # Assert the response
         self.assertEqual(response.status_code, 422)
-        self.assertIn(b'"loc":["name"]', response.data)
+        self.assertIn(b'"loc":["goal_name"]', response.data)
         self.assertIn(b'"msg":"Field required"', response.data)
         self.assertIn(b'"type":"missing"', response.data)
         #self.assertIn(b"missing_fields", response.data)
@@ -74,7 +74,7 @@ class AddGoalTestCase(unittest.TestCase):
 
         # data with a missing "user" field
         missing_user = {
-            "name": "Test Goal",
+            "goal_name": "Test Goal",
             "exercise_type": "Running",
             "schedule": [
                 {"day": "monday", "completed": True},
@@ -96,7 +96,7 @@ class AddGoalTestCase(unittest.TestCase):
         # data with a missing "exercise_type" field
         missing_exercise_type = {
             "user": "test_user",
-            "name": "Test Goal",
+            "goal_name": "Test Goal",
             "schedule": [
                 {"day": "monday", "completed": True},
                 {"day": "wednesday", "completed": False}
@@ -117,7 +117,7 @@ class AddGoalTestCase(unittest.TestCase):
         # data with a missing "schedule" field
         missing_schedule = {
             "user": "test_user",
-            "name": "Test Goal",
+            "goal_name": "Test Goal",
             "exercise_type": "Running"
         }
 
@@ -135,7 +135,7 @@ class AddGoalTestCase(unittest.TestCase):
             # data with a missing "day" field
             missing_day = {
                 "user": "test_user",
-                "name": "Test Goal",
+                "goal_name": "Test Goal",
                 "exercise_type": "Running",
                 "schedule": [
                     {"completed": True},
@@ -157,7 +157,7 @@ class AddGoalTestCase(unittest.TestCase):
         # data with a missing "completed" field
         missing_completed = {
             "user": "test_user",
-            "name": "Test Goal",
+            "goal_name": "Test Goal",
             "exercise_type": "Running",
             "schedule": [
                 {"day": "monday"},
@@ -179,7 +179,7 @@ class AddGoalTestCase(unittest.TestCase):
         # data with an edge case "completed" field
         edge_case_completed = {
             "user": "test_user",
-            "name": "Test Goal",
+            "goal_name": "Test Goal",
             "exercise_type": "Running",
             "schedule": [
                 {"day": "monday", "completed": "True"},
@@ -204,7 +204,7 @@ class AddGoalTestCase(unittest.TestCase):
         # Valid data for a goal
         goal_data = {
             "user": "test_user",
-            "name": "Test Goal",
+            "goal_name": "Test Goal",
             "exercise_type": "Running",
             "schedule": [
                 {"day": "monday", "completed": True},
@@ -227,7 +227,7 @@ class AddGoalTestCase(unittest.TestCase):
         # Valid data for a goal
         goal_data = {
             "user": "test_user",
-            "name": "Test Goal",
+            "goal_name": "Test Goal",
             "exercise_type": "Running",
             "schedule": [
                 {"day": "monday", "completed": True},

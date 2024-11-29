@@ -27,7 +27,7 @@
                 "type": "object",
                 "properties": {
                   "user": { "type": "string" },
-                  "name": { "type": "string" },
+                  "goal_name": { "type": "string" },
                   "exercise_type": { "type": "string" },
                   "schedule": {
                     "type": "array",
