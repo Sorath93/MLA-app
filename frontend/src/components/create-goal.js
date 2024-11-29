@@ -3,7 +3,7 @@ import axios from 'axios';
 import { Button } from 'react-bootstrap';
 import Form from 'react-bootstrap/Form';
 import moment from 'moment';
-import './journal.css';
+import './create-goal.css';
 import config from '../config';
 import { useNavigate } from 'react-router-dom';
 
@@ -25,8 +25,6 @@ const CreateGoal = ({ currentUser }) => {
     'Saturday',
     'Sunday',
   ];
-
-  const goals = ['Goal 1', 'Goal 2', 'Goal 3'];
 
   const fetchExercises = async () => {
     try {
@@ -57,7 +55,7 @@ const CreateGoal = ({ currentUser }) => {
   };
 
   return (
-    <div className='journal-container'>
+    <div className='goal-container'>
       <h4>Create a weekly goal</h4>
       <br></br>
       <Form>
@@ -70,13 +68,13 @@ const CreateGoal = ({ currentUser }) => {
           <Form.Label>Exercise</Form.Label>
           <Form.Control placeholder='Enter an exercise' />
         </Form.Group>
-        <div style={{ marginBottom: 15 }}>
+        <div className='helper-text-container'>
           <Form.Text className='text-muted'>
             Choose what days you would like to work towards your goal
           </Form.Text>
         </div>
         <Form.Group className='mb-3' controlId='formBasicCheckbox'>
-          <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <ul className='goal-day-container'>
             {days &&
               days.map((day, index) => (
                 <div key={index} style={{ width: '35%' }}>
