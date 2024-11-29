@@ -3,7 +3,7 @@ name: Deploy Analytics to Docker Hub
 on:
   pull_request:
     paths:
-      - 'analytics/**'
+      - "analytics/**"
     types:
       - closed
     branches:
