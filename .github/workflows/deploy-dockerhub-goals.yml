@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    if: github.event.pull_request.merged == true || github.ref_name == 'goals-ci-cd'
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - run: |
