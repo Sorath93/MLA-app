@@ -18,6 +18,9 @@ const NavbarComponent = ({ onLogout }) => {
       case "Journal":
         navigate("/journal");
         break;
+      case "Goals":
+        navigate("/goals");
+        break;
       default:
         console.error("Invalid route:", route);
     }
@@ -46,6 +49,12 @@ const NavbarComponent = ({ onLogout }) => {
               onClick={() => onNavigate("Journal")}
             >
               Weekly Journal
+            </Nav.Link>
+            <Nav.Link
+              className="custom-nav-link"
+              onClick={() => onNavigate("Goals")}
+            >
+              Goals
             </Nav.Link>
             <Nav.Link className="custom-nav-link" onClick={onLogout}>
               Logout
