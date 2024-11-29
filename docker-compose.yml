@@ -1,9 +1,9 @@
-version: '3.8'
+version: "3.8"
 services:
   nginx:
     image: nginx:latest
     ports:
-      - '80:80'
+      - "80:80"
     volumes:
       - ./nginx:/etc/nginx/conf.d
     depends_on:
@@ -61,53 +61,15 @@ services:
     networks:
       - app-network
 
-  goals:
-    build:
-      context: ./goals
-      dockerfile: Dockerfile
-    environment:
-      - FLASK_ENV=development
-      - MONGO_URI=mongodb://root:cfgmla23@mongodb:27017
-      - MONGO_DB=goals
-    depends_on:
-      - mongodb
-    ports:
-      - '8000:8000'
-    networks:
-      - app-network
-
   mongodb:
     image: mongo:latest
     environment:
       - MONGO_INITDB_ROOT_USERNAME=root
       - MONGO_INITDB_ROOT_PASSWORD=cfgmla23
     ports:
-      - '27017:27017'
+      - "27017:27017"
     volumes:
       - mongodbdata:/data/db
-    networks:
-      - app-network
-
-  prometheus:
-    image: prom/prometheus:latest
-    volumes:
-      - ./prometheus:/etc/prometheus
-    ports:
-      - "9090:9090"
-    networks:
-      - app-network
-
-  grafana:
-    image: grafana/grafana:latest
-    ports:
-      - "3000:3000"
-    volumes:
-      - grafana_data:/var/lib/grafana
-    environment:
-      - GF_SECURITY_ADMIN_PASSWORD=cfgmla23
-      - GF_USERS_ALLOW_SIGN_UP=false
-    depends_on:
-      - prometheus
     networks:
       - app-network
 
@@ -117,4 +79,3 @@ networks:
 
 volumes:
   mongodbdata:
-  grafana_data:

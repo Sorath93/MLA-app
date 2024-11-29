@@ -22,7 +22,7 @@ const Signup = ({ onSignup }) => {
         `${config.apiUrl}/auth/signup`,
         formData
       );
-      if (response.status === 200) {
+      if (response.data === "User registered successfully!") {
         console.log("User registered successfully");
         onSignup(formData.username);
       } else {
@@ -30,7 +30,10 @@ const Signup = ({ onSignup }) => {
       }
     } catch (error) {
       console.error("Error during registration", error);
-      setError(error.response?.data.message);
+      setError(
+        error.response?.data ||
+          "An error occurred during registration. Please try again."
+      );
     }
   };
 

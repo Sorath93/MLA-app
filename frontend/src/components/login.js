@@ -20,10 +20,11 @@ const Login = ({ onLogin }) => {
 
       if (response.status === 200) {
         onLogin(username);
-      } 
+      } else {
+        setError('Invalid credentials');
+      }
     } catch (err) {
-      console.log(err)
-      setError(err.response.data.message);
+      setError('Failed to login');
     }
 };
 

@@ -2,7 +2,6 @@ package com.authservice.auth.controller;
 
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
-import com.authservice.auth.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,16 +13,40 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     @Autowired
-    AuthService authService;
+    private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
-        return authService.registerUser(user);
+        if (userRepository.existsByUsername(user.getUsername())) {
+            return ResponseEntity.badRequest().body("User already exists - please log in");
+        }
+
+        if (!isPasswordValid(user.getPassword())) {
+            return ResponseEntity.badRequest().body("Password must be at least 8 characters long, contain a number, and a special character.");
+        }
+
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userRepository.save(user);
+        return ResponseEntity.ok("User registered successfully!");
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@RequestBody User user) {
-        return authService.authenticateUser(user);
+        User existingUser = userRepository.findByUsername(user.getUsername());
+
+        if (existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
+            return ResponseEntity.ok("User authenticated");
+        } else {
+            return ResponseEntity.status(401).body("Invalid credentials");
+        }
     }
 
+    private boolean isPasswordValid(String password) {
+        return password.length() >= 8 &&
+            password.matches(".*\\d.*") &&
+            password.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*");
+    }
 }
