@@ -1,0 +1,66 @@
+name: Deploy to Frontend Docker Hub
+
+on:
+  push:
+    branches:
+      - ci-pipeline
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo The PR was merged
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v4.1.0
+
+      - name: Install FE dependencies
+        run: |
+          npm install --legacy-peer-deps
+        working-directory: frontend
+
+      - name: Run frontend tests
+        run: |
+          npm run test
+        working-directory: frontend
+
+      - name: Install BE dependencies
+        run: |
+          npm install --legacy-peer-deps
+        working-directory: activity-tracking
+
+      - name: Run activity tracking tests
+        run: |
+          npm run test -- --passWithNoTests
+        working-directory: activity-tracking
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          pip install -r analytics/requirements.txt
+      - name: Run unit tests
+        run: |
+          python -m unittest discover tests
+        working-directory: analytics
+
+  security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/node@0.4.0
+        continue-on-error: true
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          command: code test
