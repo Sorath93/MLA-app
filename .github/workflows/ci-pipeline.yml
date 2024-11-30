@@ -1,4 +1,4 @@
-name: Deploy to Frontend Docker Hub
+name: CI Workflow - Unit Testing and Vulnerability Scanning
 
 on:
   push:
