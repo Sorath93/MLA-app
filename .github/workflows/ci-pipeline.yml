@@ -1,9 +1,9 @@
 name: CI Workflow - Unit Testing and Vulnerability Scanning
 
 on:
-  push:
+  pull_request:
     branches:
-      - ci-pipeline-improvements
+      - '*'
 
 jobs:
   unit-tests:
