@@ -3,7 +3,7 @@ name: Deploy to Frontend Docker Hub
 on:
   push:
     branches:
-      - ci-pipeline
+      - ci-pipeline-improvements
 
 jobs:
   unit-tests:
