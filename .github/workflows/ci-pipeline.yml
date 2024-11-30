@@ -9,8 +9,6 @@ jobs:
   frontend-unit-tests:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo The PR was merged
       - name: Checkout code
         uses: actions/checkout@v2
 
@@ -30,8 +28,6 @@ jobs:
   backend-unit-tests:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo The PR was merged
       - name: Checkout code
         uses: actions/checkout@v2
 
@@ -48,8 +44,6 @@ jobs:
   analytics-unit-tests:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo The PR was merged
       - name: Checkout code
         uses: actions/checkout@v2
 
@@ -70,8 +64,6 @@ jobs:
   goals-unit-tests:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo The PR was merged
       - name: Checkout code
         uses: actions/checkout@v2
 
@@ -92,8 +84,6 @@ jobs:
   auth-unit-tests:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo The PR was merged
       - name: Checkout code
         uses: actions/checkout@v2
 
