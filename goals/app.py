@@ -2,8 +2,10 @@ from flask import Flask, jsonify, request
 from flask_swagger_ui import get_swaggerui_blueprint
 from dotenv import load_dotenv
 from pymongo import MongoClient
+from bson import json_util
 from pydantic import BaseModel, ValidationError, StrictBool
 from typing import List
+from bson.objectid import ObjectId
 import os
 
 app = Flask(__name__)
@@ -62,6 +64,27 @@ def add_goal():
         return jsonify({"error": e.errors()}), 422
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+# Get All Goals
+@app.route("/goals", methods=["GET"])
+def get_all_goals():
+    try:
+        db = get_db()
+        # Query the database for all goals
+        goals = list(db.goals.find())  # Retrieve all documents from the 'goals' collection
+        
+        # Convert ObjectId to string for each document
+        def clean_goal(goal):
+            goal["_id"] = str(goal["_id"])  # Convert ObjectId to string
+            return goal
+
+        goals_cleaned = [clean_goal(goal) for goal in goals]
+        
+        return jsonify({"goals": goals_cleaned}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 
 # Delete a schedule item from a goal
 #@app.route("/goals/id:<int:goal_id>/schedule/day:<str:day>", methods=["DELETE"])
