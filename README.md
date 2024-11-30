@@ -123,6 +123,8 @@ curl http://localhost:8000/health
 
 Submit an example goal:
 
+Ensure the mongodb container is running
+
 ```sh
 curl -X POST http://localhost:8000/example
 ```
@@ -143,34 +145,59 @@ npm install
 npm start
 ```
 
+#### Running the Unit Tests for the Goals Microservice
+
+```sh
+cd goals
+python3 -m unittest discover /tests
+```
+
 #### spin up MongoDB without docker-compose:
 
 ```
+
 docker run --name mongodb -d -p 27017:27017 -v mongodbdata:/data/db mongo:latest
+
+```
+
+#### Spin up MongoDB with docker-compose:
+
+You can also use docker-compose to spin up the MongoDB container. This means that you don't have to install MongoDB on your local machine and volumes are managed by Docker.
+
+```sh
+docker-compose up mongodb
 ```
 
 ### Connect to MongoDB
 
 ```
+
 mongosh -u root -p cfgmla23 --authenticationDatabase admin --host localhost --port 27017
+
 ```
 
 show registered activities:
 
 ```
+
 db.exercises.find()
+
 ```
 
 show registered users:
 
 ```
+
 db.users.find()
+
 ```
 
 show registered goals:
 
 ```
+
 db.example_goals.find()
+
 ```
 
 ## Deployment
