@@ -1,11 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import CreateGoal from './components/create-goal';
 import { BrowserRouter } from 'react-router-dom';
+import Goals from './components/goals';
 
 test('renders goal page correctly', () => {
   render(
     <BrowserRouter>
-      <CreateGoal />
+      <Goals />
     </BrowserRouter>
   );
   const goalTitleElement = screen.getByText(/Weekly Goals/i);
