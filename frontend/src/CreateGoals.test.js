@@ -38,7 +38,9 @@ test('navigates to goals page after submitting new goal', async () => {
   );
 
   const mockResponse = {
-    status: 201,
+    reponse: {
+      status: 201,
+    },
   };
 
   const goalInput = screen.getByRole('textbox', { name: /Goal name/i });
