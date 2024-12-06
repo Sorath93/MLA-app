@@ -39,9 +39,12 @@ const CreateGoal = ({ currentUser }) => {
       if (response.status === 201) {
         console.log('New goal added successfully');
         navigate('/goals');
+      } else {
+        setErrorMessage('There was an error logging your activity.');
       }
     } catch (err) {
       console.log(err);
+      console.log('ERROR RUNNING');
       setErrorMessage('There was an error logging your activity.');
     }
   };
