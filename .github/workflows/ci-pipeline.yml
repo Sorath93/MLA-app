@@ -131,7 +131,7 @@ jobs:
       - name: Building Docker  Image
         run: |
           npm install docker-compose
-          cd activity-tracking
+          cd .devcontainer
           docker build -t ${{ secrets.DOCKER_USERNAME }}/mla-fitnessapp:latest -f Dockerfile .
 
       - name: Launching the app
