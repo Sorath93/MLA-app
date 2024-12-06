@@ -1,5 +1,4 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import CreateGoal from './components/create-goal';
 import { BrowserRouter } from 'react-router-dom';
 import Goals from './components/goals';
 
@@ -10,7 +9,7 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockedUsedNavigate,
 }));
 
-test('renders goal page correctly', () => {
+test('renders goals page correctly', () => {
   render(
     <BrowserRouter>
       <Goals />
