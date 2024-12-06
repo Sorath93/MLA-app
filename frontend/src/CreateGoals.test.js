@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, userEvent } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router-dom';
 import CreateGoal from './components/create-goal';
 
@@ -28,7 +29,7 @@ test('renders create goal page correctly', () => {
   expect(daySelectionText).toBeInTheDocument();
 });
 
-test('submits new goal correctly', async () => {
+test('navigates to goals page after submitting new goal', async () => {
   render(
     <BrowserRouter>
       <CreateGoal />
