@@ -6,6 +6,7 @@ import moment from 'moment';
 import './create-goal.css';
 import config from '../config';
 import { useNavigate } from 'react-router-dom';
+import addGoal from '../helpers/addGoal';
 
 const CreateGoal = ({ currentUser }) => {
   const navigate = useNavigate();
@@ -32,15 +33,14 @@ const CreateGoal = ({ currentUser }) => {
     e.preventDefault();
 
     try {
-      const response = await axios.post(`http://localhost:8000/goals/add`, {
-        user: currentUser,
-        goal_name: goalName,
-        exercise_type: exerciseName,
-        schedule: selectedDays.map((day) => ({
-          day,
-          completed: false,
-        })),
-      });
+      const response = await addGoal(
+        currentUser,
+        goalName,
+        exerciseName,
+        selectedDays
+      );
+
+      console.log(response);
 
       if (response.status === 201) {
         console.log('New goal added successfully');
@@ -75,10 +75,6 @@ const CreateGoal = ({ currentUser }) => {
   // useEffect(() => {
   //   fetchExercises();
   // }, [currentUser, startDate, endDate]);
-
-  const saveGoal = () => {
-    navigate('/goals');
-  };
 
   const handleGoalNameChange = (e) => {
     setGoalName(e.target.value);
