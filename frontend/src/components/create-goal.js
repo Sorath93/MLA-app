@@ -18,8 +18,6 @@ const CreateGoal = ({ currentUser }) => {
   const [selectedDays, setSelectedDays] = useState([]);
   const [errorMessage, setErrorMessage] = useState('');
 
-  console.log(exercises);
-
   const days = [
     'Monday',
     'Tuesday',
