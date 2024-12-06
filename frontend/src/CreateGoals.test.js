@@ -60,7 +60,7 @@ test('navigates to goals page after submitting new goal', async () => {
     fireEvent.click(submitButton);
   });
 
-  axios.post.mockResolvedValue(mockResponse);
+  axios.post.mockResolvedValue({ status: 201 });
 
   expect(mockedUsedNavigate).toHaveBeenCalledWith('/goals');
 });
