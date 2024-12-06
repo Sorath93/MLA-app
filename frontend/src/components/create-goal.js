@@ -16,6 +16,7 @@ const CreateGoal = ({ currentUser }) => {
   const [goalName, setGoalName] = useState('');
   const [exerciseName, setExercise] = useState('');
   const [selectedDays, setSelectedDays] = useState([]);
+  const [errorMessage, setErrorMessage] = useState('');
 
   console.log(exercises);
 
@@ -44,10 +45,12 @@ const CreateGoal = ({ currentUser }) => {
       });
 
       if (response.status === 201) {
-        console.log('success');
+        console.log('New goal added successfully');
+        navigate('/goals');
       }
     } catch (err) {
       console.log(err);
+      setErrorMessage('There was an error logging your activity.');
     }
   };
 
@@ -88,16 +91,12 @@ const CreateGoal = ({ currentUser }) => {
   };
 
   const handleCheckboxChange = (day) => {
-    setSelectedDays(
-      (prevSelected) =>
-        prevSelected.includes(day)
-          ? prevSelected.filter((d) => d !== day) // Remove if already selected
-          : [...prevSelected, day] // Add if not selected
+    setSelectedDays((prevSelected) =>
+      prevSelected.includes(day)
+        ? prevSelected.filter((d) => d !== day)
+        : [...prevSelected, day]
     );
   };
-
-  console.log('Reload test');
-  console.log(selectedDays);
 
   return (
     <div className='goal-container'>
@@ -145,6 +144,7 @@ const CreateGoal = ({ currentUser }) => {
           Save goal
         </Button>
       </Form>
+      {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
     </div>
   );
 };
