@@ -1,4 +1,5 @@
 import axios from 'axios';
+import config from '../config';
 
 export async function addGoal(
   currentUser,
@@ -6,7 +7,7 @@ export async function addGoal(
   exerciseName,
   selectedDays
 ) {
-  return await axios.post(`http://localhost:8000/goals/add`, {
+  return await axios.post(`${config.apiUrl}:8000/goals/add`, {
     user: currentUser,
     goal_name: goalName,
     exercise_type: exerciseName,
