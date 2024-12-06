@@ -1,4 +1,4 @@
-import { render, screen, userEvent } from '@testing-library/react';
+import { fireEvent, render, screen, userEvent } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import CreateGoal from './components/create-goal';
 
@@ -35,8 +35,17 @@ test('submits new goal correctly', async () => {
     </BrowserRouter>
   );
 
-  const input = screen.getByRole('input', { name: /Goal name/i });
-  await userEvent.type(input, 'Test goal input');
+  const goalInput = screen.getByRole('textbox', { name: /Goal name/i });
+  const exerciseInput = screen.getByRole('textbox', { name: /Exercise/i });
+  const dayCheckbox1 = screen.getByRole('checkbox', { name: /Monday/i });
+  const dayCheckbox2 = screen.getByRole('checkbox', { name: /Thursday/i });
+  const submitButton = screen.getByRole('button', { name: /Save goal/i });
 
-  expect(input).toHaveValue('Hello, World!');
+  await userEvent.type(goalInput, 'Test goal');
+  await userEvent.type(exerciseInput, 'Test exercise');
+  fireEvent.click(dayCheckbox1);
+  fireEvent.click(dayCheckbox2);
+  fireEvent.click(submitButton);
+
+  expect(mockedUsedNavigate).toHaveBeenCalledWith('/goals');
 });
