@@ -3,6 +3,13 @@ import CreateGoal from './components/create-goal';
 import { BrowserRouter } from 'react-router-dom';
 import Goals from './components/goals';
 
+const mockedUsedNavigate = jest.fn();
+
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'),
+  useNavigate: mockedUsedNavigate,
+}));
+
 test('renders goal page correctly', () => {
   render(
     <BrowserRouter>
@@ -16,4 +23,13 @@ test('renders goal page correctly', () => {
   expect(goalTitleElement).toBeInTheDocument();
   expect(createNewGoalButton).toBeInTheDocument();
   expect(clearGoalsButton).toBeInTheDocument();
+});
+
+test('navigates to the create goals page on button click', () => {
+  const { getByRole } = render(<Goals />);
+  const button = getByRole('button', { name: /Create a new goal/i });
+
+  fireEvent.click(button);
+
+  expect(mockedUsedNavigate).toHaveBeenCalledWith('/create-goal');
 });
