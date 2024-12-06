@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router-dom';
 import CreateGoal from './components/create-goal';
 
@@ -42,8 +41,11 @@ test('navigates to goals page after submitting new goal', async () => {
   const dayCheckbox2 = screen.getByRole('checkbox', { name: /Thursday/i });
   const submitButton = screen.getByRole('button', { name: /Save goal/i });
 
-  await userEvent.type(goalInput, 'Test goal');
-  await userEvent.type(exerciseInput, 'Test exercise');
+  //   await userEvent.type(goalInput, 'Test goal');
+  //   await userEvent.type(exerciseInput, 'Test exercise');
+  fireEvent.change(goalInput, { target: { value: 'Test goal' } });
+  fireEvent.change(goalInput, { target: { value: 'Test exercise' } });
+
   fireEvent.click(dayCheckbox1);
   fireEvent.click(dayCheckbox2);
   fireEvent.click(submitButton);
