@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, act } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import CreateGoal from './components/create-goal';
 import axios from 'axios';
@@ -38,8 +38,7 @@ test('navigates to goals page after submitting new goal', async () => {
   );
 
   const mockResponse = {
-    status: 201, // Simulates a successful response
-    data: { message: 'Goal created successfully' }, // Optional, depending on your response structure
+    status: 201,
   };
 
   const goalInput = screen.getByRole('textbox', { name: /Goal name/i });
