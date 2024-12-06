@@ -50,12 +50,14 @@ test('navigates to goals page after submitting new goal', async () => {
 
   //   await userEvent.type(goalInput, 'Test goal');
   //   await userEvent.type(exerciseInput, 'Test exercise');
-  fireEvent.change(goalInput, { target: { value: 'Test goal' } });
-  fireEvent.change(goalInput, { target: { value: 'Test exercise' } });
+  await act(async () => {
+    fireEvent.change(goalInput, { target: { value: 'Test goal' } });
+    fireEvent.change(goalInput, { target: { value: 'Test exercise' } });
 
-  fireEvent.click(dayCheckbox1);
-  fireEvent.click(dayCheckbox2);
-  fireEvent.click(submitButton);
+    fireEvent.click(dayCheckbox1);
+    fireEvent.click(dayCheckbox2);
+    fireEvent.click(submitButton);
+  });
 
   axios.post.mockResolvedValue(mockResponse);
 
