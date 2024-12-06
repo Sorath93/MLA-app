@@ -1,8 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import CreateGoal from './components/create-goal';
+import axios from 'axios';
 
 const mockedUsedNavigate = jest.fn();
+jest.mock('axios');
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -35,6 +37,11 @@ test('navigates to goals page after submitting new goal', async () => {
     </BrowserRouter>
   );
 
+  const mockResponse = {
+    status: 201, // Simulates a successful response
+    data: { message: 'Goal created successfully' }, // Optional, depending on your response structure
+  };
+
   const goalInput = screen.getByRole('textbox', { name: /Goal name/i });
   const exerciseInput = screen.getByRole('textbox', { name: /Exercise/i });
   const dayCheckbox1 = screen.getByRole('checkbox', { name: /Monday/i });
@@ -49,6 +56,8 @@ test('navigates to goals page after submitting new goal', async () => {
   fireEvent.click(dayCheckbox1);
   fireEvent.click(dayCheckbox2);
   fireEvent.click(submitButton);
+
+  axios.post.mockResolvedValue(mockResponse);
 
   expect(mockedUsedNavigate).toHaveBeenCalledWith('/goals');
 });
