@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import CreateGoal from './components/create-goal';
 import { BrowserRouter } from 'react-router-dom';
 import Goals from './components/goals';
