@@ -7,7 +7,7 @@ const mockedUsedNavigate = jest.fn();
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
-  useNavigate: mockedUsedNavigate,
+  useNavigate: () => mockedUsedNavigate,
 }));
 
 test('renders goal page correctly', () => {
@@ -26,7 +26,11 @@ test('renders goal page correctly', () => {
 });
 
 test('navigates to the create goals page on button click', () => {
-  const { getByRole } = render(<Goals />);
+  const { getByRole } = render(
+    <BrowserRouter>
+      <Goals />
+    </BrowserRouter>
+  );
   const button = getByRole('button', { name: /Create a new goal/i });
 
   fireEvent.click(button);
