@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, userEvent } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import CreateGoal from './components/create-goal';
 
@@ -26,4 +26,17 @@ test('renders create goal page correctly', () => {
   expect(goalText).toBeInTheDocument();
   expect(exerciseText).toBeInTheDocument();
   expect(daySelectionText).toBeInTheDocument();
+});
+
+test('submits new goal correctly', async () => {
+  render(
+    <BrowserRouter>
+      <CreateGoal />
+    </BrowserRouter>
+  );
+
+  const input = screen.getByRole('input', { name: /Goal name/i });
+  await userEvent.type(input, 'Test goal input');
+
+  expect(input).toHaveValue('Hello, World!');
 });
