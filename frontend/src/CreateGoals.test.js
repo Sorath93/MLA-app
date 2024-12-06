@@ -1,10 +1,15 @@
 import { fireEvent, render, screen, act } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import CreateGoal from './components/create-goal';
-import axios from 'axios';
+import { addGoal } from './helpers/addGoal';
 
 const mockedUsedNavigate = jest.fn();
+
 jest.mock('axios');
+
+jest.mock('./helpers/addGoal', () => ({
+  addGoal: jest.fn(),
+}));
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -31,17 +36,15 @@ test('renders create goal page correctly', () => {
 });
 
 test('navigates to goals page after submitting new goal', async () => {
+  const mockResponse = {
+    status: 201,
+  };
+
   render(
     <BrowserRouter>
       <CreateGoal />
     </BrowserRouter>
   );
-
-  const mockResponse = {
-    reponse: {
-      status: 201,
-    },
-  };
 
   const goalInput = screen.getByRole('textbox', { name: /Goal name/i });
   const exerciseInput = screen.getByRole('textbox', { name: /Exercise/i });
@@ -49,18 +52,16 @@ test('navigates to goals page after submitting new goal', async () => {
   const dayCheckbox2 = screen.getByRole('checkbox', { name: /Thursday/i });
   const submitButton = screen.getByRole('button', { name: /Save goal/i });
 
-  //   await userEvent.type(goalInput, 'Test goal');
-  //   await userEvent.type(exerciseInput, 'Test exercise');
+  addGoal.mockResolvedValue(mockResponse);
+
   await act(async () => {
     fireEvent.change(goalInput, { target: { value: 'Test goal' } });
-    fireEvent.change(goalInput, { target: { value: 'Test exercise' } });
+    fireEvent.change(exerciseInput, { target: { value: 'Test exercise' } });
 
     fireEvent.click(dayCheckbox1);
     fireEvent.click(dayCheckbox2);
     fireEvent.click(submitButton);
   });
-
-  axios.post.mockResolvedValue({ status: 201 });
 
   expect(mockedUsedNavigate).toHaveBeenCalledWith('/goals');
 });

@@ -1,19 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState } from 'react';
 import { Button } from 'react-bootstrap';
 import Form from 'react-bootstrap/Form';
 import moment from 'moment';
 import './create-goal.css';
 import config from '../config';
 import { useNavigate } from 'react-router-dom';
-import addGoal from '../helpers/addGoal';
+import { addGoal } from '../helpers/addGoal';
 
 const CreateGoal = ({ currentUser }) => {
   const navigate = useNavigate();
 
-  // const [startDate, setStartDate] = useState(moment().startOf('week').toDate());
-  // const [endDate, setEndDate] = useState(moment().endOf('week').toDate());
-  // const [exercises, setExercises] = useState([]);
   const [goalName, setGoalName] = useState('');
   const [exerciseName, setExercise] = useState('');
   const [selectedDays, setSelectedDays] = useState([]);
@@ -40,8 +36,6 @@ const CreateGoal = ({ currentUser }) => {
         selectedDays
       );
 
-      console.log(response);
-
       if (response.status === 201) {
         console.log('New goal added successfully');
         navigate('/goals');
@@ -51,30 +45,6 @@ const CreateGoal = ({ currentUser }) => {
       setErrorMessage('There was an error logging your activity.');
     }
   };
-
-  // const fetchExercises = async () => {
-  //   try {
-  //     const url = `${
-  //       config.apiUrl
-  //     }/stats/weekly/?user=${currentUser}&start=${moment(startDate).format(
-  //       'YYYY-MM-DD'
-  //     )}&end=${moment(endDate).format('YYYY-MM-DD')}`;
-  //     const response = await axios.get(url);
-  //     console.log('API Response:', response.data);
-  //     if (response.data.stats && Array.isArray(response.data.stats)) {
-  //       setExercises(response.data.stats);
-  //     } else {
-  //       console.error('Unexpected response structure:', response.data);
-  //       setExercises([]);
-  //     }
-  //   } catch (error) {
-  //     console.error('Failed to fetch exercises', error);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   fetchExercises();
-  // }, [currentUser, startDate, endDate]);
 
   const handleGoalNameChange = (e) => {
     setGoalName(e.target.value);
