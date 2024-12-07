@@ -70,10 +70,21 @@
         }
       }
     },
-    "/goals": {
+    "goals?user=user": {
       "get": {
-        "summary": "Retrieve all goals",
-        "description": "Retrieve all goals from the database.",
+        "summary": "Retrieve all goals based on user ",
+        "description": "Retrieve all goals from the database for user",
+        "parameters": [
+          {
+            "name": "user",
+            "in": "query",
+            "required": true,
+            "description": "The user to fetch the goals for.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",

@@ -65,25 +65,30 @@ def add_goal():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-# Get All Goals
+# Get All Goals for a specific user
 @app.route("/goals", methods=["GET"])
 def get_all_goals():
     try:
-        db = get_db()
-        # Query the database for all goals
-        goals = list(db.goals.find())  # Retrieve all documents from the 'goals' collection
         
-        # Convert ObjectId to string for each document
-        def clean_goal(goal):
-            goal["_id"] = str(goal["_id"])  # Convert ObjectId to string
-            return goal
+        goals_collection = db.goals
+        user_id = request.args.get("user")
+        
+        if not user_id:
+            return jsonify({"error": "User ID is required"}), 400
+        
+        # Query the MongoDB database to get goals for the specified user
+        goals = list(goals_collection.find({"user": user_id}))
+        
+        if not goals:
+            return jsonify({"message": "No goals found for this user"}), 404
 
-        goals_cleaned = [clean_goal(goal) for goal in goals]
-        
-        return jsonify({"goals": goals_cleaned}), 200
+        for goal in goals:
+            goal["_id"] = str(goal["_id"])  
+
+        return jsonify(goals), 200
+
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-
 
 
 # Delete a schedule item from a goal
