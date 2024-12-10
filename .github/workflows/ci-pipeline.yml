@@ -67,7 +67,7 @@ jobs:
         working-directory: activity-tracking
 
       - name: Generate activity tracking code coverage report
-        run: npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura --passWithNoTests
+        run: npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura
         working-directory: activity-tracking
 
       - name: Code Coverage Summary
