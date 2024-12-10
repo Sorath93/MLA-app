@@ -1,7 +1,7 @@
 const { getAllExercises } = require('./exerciseHelper');
-const Exercise = require('../models/exercise'); // Adjust the path to your model
+const Exercise = require('../models/exercise.model'); // Adjust the path to your model
 
-jest.mock('../models/exercise', () => ({
+jest.mock('../models/exercise.model', () => ({
   find: jest.fn(),
 }));
 
