@@ -28,7 +28,7 @@ jobs:
       - name: Code Coverage Summary
         uses: irongut/CodeCoverageSummary@v1.3.0
         with:
-          filename: frontend/**/*.js
+          filename: ./frontend/**/*.js
           badge: true
           fail_below_min: true
           format: markdown
