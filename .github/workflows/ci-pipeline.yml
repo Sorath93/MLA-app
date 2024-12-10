@@ -47,6 +47,7 @@ jobs:
         if: github.event_name == 'pull_request'
         with:
           header: Frontend test coverage
+          message: Frontend test coverage
           recreate: true
           path: code-coverage-results.md
 
@@ -88,6 +89,7 @@ jobs:
         if: github.event_name == 'pull_request'
         with:
           header: Activity tracking test coverage
+          message: Activity tracking test coverage
           recreate: true
           path: code-coverage-results.md
 
