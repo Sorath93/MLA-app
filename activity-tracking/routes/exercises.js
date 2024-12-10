@@ -3,6 +3,7 @@ const router = express.Router();
 const Exercise = require('../models/exercise.model');
 const mongoose = require('mongoose');
 const Joi = require('joi');
+const { getAllExercises } = require('../helper/exercisesHelper');
 
 const exerciseSchema = Joi.object({
   username: Joi.string().required(),
@@ -35,7 +36,8 @@ const exerciseSchema = Joi.object({
 // GET: Retrieve all exercises
 router.get('/', async (req, res) => {
   try {
-    const exercises = await Exercise.find();
+    // const exercises = await Exercise.find();
+    const exercises = await getAllExercises();
     res.json(exercises);
   } catch (error) {
     res.status(400).json({ error: 'Error: ' + error.message });
