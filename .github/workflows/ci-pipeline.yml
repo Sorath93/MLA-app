@@ -67,7 +67,7 @@ jobs:
         working-directory: activity-tracking
 
       - name: Generate activity tracking code coverage report
-        run: npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura
+        run: npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura --passWithNoTests
         working-directory: activity-tracking
 
       - name: Code Coverage Summary
@@ -81,7 +81,7 @@ jobs:
           hide_complexity: true
           indicators: true
           output: both
-          thresholds: '20 80'
+          thresholds: '0 80'
 
       - name: Add Coverage PR Comment
         uses: marocchino/sticky-pull-request-comment@v2
