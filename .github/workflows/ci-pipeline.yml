@@ -29,10 +29,16 @@ jobs:
         run: npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura
         working-directory: frontend
 
+      - name: See files present
+        run: |
+          cd coverage 
+          ls
+        working-directory: frontend
+
       - name: Code Coverage Summary
         uses: irongut/CodeCoverageSummary@v1.3.0
         with:
-          filename: coverage/**/*.xml
+          filename: coverage/**/cobertura.xml
           # badge: true
           # fail_below_min: true
           # format: markdown
