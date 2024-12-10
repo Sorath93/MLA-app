@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -14,8 +13,8 @@ import com.authservice.auth.exceptions.InvalidCredentialsException;
 import com.authservice.auth.exceptions.InvalidRegisterCredentialsException;
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
+import com.authservice.auth.helper.AuthHelper;
 import com.authservice.auth.service.AuthService;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -37,6 +36,9 @@ public class AuthServiceTests {
     @InjectMocks
     private AuthService authService;
 
+    @Mock
+    private AuthHelper authHelper;
+
     @Nested
     class RegisterUser {
 
@@ -47,6 +49,7 @@ public class AuthServiceTests {
             user.setPassword("test12"); // Invalid password (too short)
 
             when(userRepository.existsByUsername(user.getUsername())).thenReturn(false);
+            when(authHelper.isPasswordValid(user.getPassword())).thenReturn(false);
 
             final InvalidRegisterCredentialsException expectedException = new InvalidRegisterCredentialsException(
                 "Password must be at least 8 characters long, contain a number, and a special character.");
@@ -85,6 +88,7 @@ public class AuthServiceTests {
             user.setPassword("Password1234!"); // valid password
 
             when(userRepository.existsByUsername(user.getUsername())).thenReturn(false);
+            when(authHelper.isPasswordValid(user.getPassword())).thenReturn(true);
 
             ResponseEntity<?> response = authService.registerUser(user);
 
@@ -97,47 +101,80 @@ public class AuthServiceTests {
     class AuthenticateUser {
 
         @Test
-        void shouldThrowInvalidCredentialsExceptionWhenPasswordIsIncorrect() {
-
-            User validUser = new User();
-            validUser.setUsername("testuser");
-            validUser.setPassword("encodedPassword");
-            validUser.setFailedAttempts(0);
+        public void shouldAuthenticateUserSuccessfully() {
             // Arrange
-            when(userRepository.findByUsername("testuser")).thenReturn(validUser);
-            when(passwordEncoder.matches("wrongPassword", "encodedPassword")).thenReturn(false);
-
-            // Act & Assert
-            InvalidCredentialsException exception = assertThrows(InvalidCredentialsException.class, () -> {
-                authService.authenticateUser(validUser);
-            });
-
-            assertEquals("Invalid username or password. You have 2 attempts remaining", exception.getMessage());
-            verify(userRepository, times(1)).save(validUser); // Verify that failed attempts were incremented
-        }
-
-
-        @Test
-        public void shouldReturnOKAndAuthenticateUserWhenValidUsernameAndPasswordProvided() throws Exception {
             User user = new User();
             user.setUsername("testuser");
-            user.setPassword("test12");
+            user.setPassword("plaintextPassword");
 
             User existingUser = new User();
             existingUser.setUsername("testuser");
-            existingUser.setPassword("test12");
-            when(userRepository.findByUsername(user.getUsername())).thenReturn(existingUser);
+            existingUser.setPassword("hashedPassword"); // Simulating the hashed password
+            existingUser.setFailedAttempts(0);
 
+            when(userRepository.findByUsername(user.getUsername())).thenReturn(existingUser);
+            when(authHelper.isAccountLocked(existingUser)).thenReturn(false);
             when(passwordEncoder.matches(user.getPassword(), existingUser.getPassword())).thenReturn(true);
 
+            // Act
             ResponseEntity<?> response = authService.authenticateUser(user);
 
+            // Assert
             assertEquals(HttpStatus.OK, response.getStatusCode());
             assertEquals("User authenticated", response.getBody());
+            verify(userRepository).save(existingUser); // Ensure failedAttempts were reset to 0
+            assertEquals(0, existingUser.getFailedAttempts());
         }
 
+        @Test
+        public void shouldThrowExceptionForLockedAccount() {
+            // Arrange
+            User user = new User();
+            user.setUsername("lockedUser");
+            user.setPassword("plaintextPassword");
 
+            User existingUser = new User();
+            existingUser.setUsername("lockedUser");
+            existingUser.setPassword("hashedPassword");
+
+            when(userRepository.findByUsername(user.getUsername())).thenReturn(existingUser);
+            when(authHelper.isAccountLocked(existingUser)).thenReturn(true);
+
+            // Act & Assert
+            InvalidCredentialsException exception = assertThrows(
+                InvalidCredentialsException.class,
+                () -> authService.authenticateUser(user)
+            );
+
+            assertEquals("Your account is locked. Please try again later.", exception.getMessage());
+            verify(userRepository, never()).save(any(User.class)); // Ensure no changes were saved
+        }
+
+        @Test
+        public void shouldThrowExceptionForInvalidCredentials() {
+            // Arrange
+            User user = new User();
+            user.setUsername("testuser");
+            user.setPassword("wrongPassword");
+
+            User existingUser = new User();
+            existingUser.setUsername("testuser");
+            existingUser.setPassword("hashedPassword");
+
+            when(userRepository.findByUsername(user.getUsername())).thenReturn(existingUser);
+            when(authHelper.isAccountLocked(existingUser)).thenReturn(false);
+            when(passwordEncoder.matches(user.getPassword(), existingUser.getPassword())).thenReturn(false);
+            when(authHelper.getRemainingLoginAttempts(user.getUsername(), userRepository)).thenReturn(2);
+
+            // Act & Assert
+            InvalidCredentialsException exception = assertThrows(
+                InvalidCredentialsException.class,
+                () -> authService.authenticateUser(user)
+            );
+
+            assertEquals("Invalid username or password. You have 2 attempts remaining", exception.getMessage());
+            verify(authHelper).handleFailedLoginAttempt(existingUser, userRepository); // Ensure failed login was handled
+        }
     }
-
 
 }

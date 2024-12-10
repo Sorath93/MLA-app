@@ -3,14 +3,13 @@ package com.authservice.auth.service;
 import com.authservice.auth.exceptions.DuplicateUserException;
 import com.authservice.auth.exceptions.InvalidCredentialsException;
 import com.authservice.auth.exceptions.InvalidRegisterCredentialsException;
+import com.authservice.auth.helper.AuthHelper;
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
-import java.time.LocalDateTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Service
 public class AuthService {
@@ -21,16 +20,15 @@ public class AuthService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    private static final int MAX_FAILED_ATTEMPTS = 2;
-    private static final int LOCKOUT_DURATION_MINUTES = 1;
-
+    @Autowired
+    private AuthHelper authHelper;
 
     public ResponseEntity<?> registerUser(User user) {
         if (userRepository.existsByUsername(user.getUsername())) {
             throw new DuplicateUserException("User already exists - please log in");
         }
 
-        if (!isPasswordValid(user.getPassword())) {
+        if (!authHelper.isPasswordValid(user.getPassword())) {
             throw new InvalidRegisterCredentialsException(
                 "Password must be at least 8 characters long, contain a number, and a special character.");
         }
@@ -40,64 +38,25 @@ public class AuthService {
         return ResponseEntity.ok("User registered successfully!");
     }
 
-
-    public ResponseEntity<?> authenticateUser(@RequestBody User user) {
+    public ResponseEntity<?> authenticateUser(User user) {
         User existingUser = userRepository.findByUsername(user.getUsername());
-        final int remainingAttempts = getRemainingLoginAttempts(user.getUsername());
+        final int remainingAttempts = authHelper.getRemainingLoginAttempts(user.getUsername(), userRepository);
 
-        if (isAccountLocked(existingUser)) {
-            System.out.println(remainingAttempts);
+        if (authHelper.isAccountLocked(existingUser)) {
             throw new InvalidCredentialsException("Your account is locked. Please try again later.");
         }
 
         if (passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
-            // Reset failed attempts on successful login
             existingUser.setFailedAttempts(0);
             userRepository.save(existingUser);
             return ResponseEntity.ok("User authenticated");
         } else {
-            // Increment failed attempts
-            existingUser.setFailedAttempts(existingUser.getFailedAttempts() + 1);
-
-            // Lock account if failed attempts exceed the threshold
-            if (existingUser.getFailedAttempts() >= MAX_FAILED_ATTEMPTS) {
-                existingUser.setLockoutTime(
-                    LocalDateTime.now().plusMinutes(LOCKOUT_DURATION_MINUTES));
-            }
-
-            userRepository.save(existingUser);
-
+            authHelper.handleFailedLoginAttempt(existingUser, userRepository);
             throw new InvalidCredentialsException(
                 String.format("Invalid username or password. You have %s attempts remaining",
                     remainingAttempts));
         }
     }
-
-    public int getRemainingLoginAttempts(String username) {
-        User existingUser = userRepository.findByUsername(username);
-        if (existingUser == null) {
-            throw new InvalidCredentialsException("Invalid username or password");
-        }
-
-        if (isAccountLocked(existingUser)) {
-            return 0; // Account is locked, so no remaining attempts
-        }
-
-        return MAX_FAILED_ATTEMPTS - existingUser.getFailedAttempts();
-    }
-
-    private boolean isAccountLocked(User user) {
-        return user.getLockoutTime() != null && user.getLockoutTime().isAfter(LocalDateTime.now());
-    }
-
-
-    private boolean isPasswordValid(String password) {
-        return password.length() >= 8 &&
-            password.matches(".*\\d.*") && // Check for a digit
-            password.matches(
-                ".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*"); // Check for a special character
-    }
-
 
 }
 
