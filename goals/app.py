@@ -69,21 +69,21 @@ def add_goal():
 @app.route("/goals", methods=["GET"])
 def get_all_goals():
     try:
-        
+        db = get_db()
         goals_collection = db.goals
         user_id = request.args.get("user")
-        
+
         if not user_id:
             return jsonify({"error": "User ID is required"}), 400
-        
+
         # Query the MongoDB database to get goals for the specified user
         goals = list(goals_collection.find({"user": user_id}))
-        
+
         if not goals:
             return jsonify({"message": "No goals found for this user"}), 404
 
         for goal in goals:
-            goal["_id"] = str(goal["_id"])  
+            goal["_id"] = str(goal["_id"])
 
         return jsonify(goals), 200
 

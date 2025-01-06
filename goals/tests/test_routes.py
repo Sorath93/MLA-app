@@ -289,5 +289,65 @@ class AddGoalTestCase(unittest.TestCase):
         self.assertIn(b"Database Error", response.data)
 
 '''
+
+class GetGoalsTestCase(unittest.TestCase):
+    def setUp(self):
+        self.app = app.test_client()
+        self.app.testing = True
+
+        self.patcher = patch("app.get_db")
+        self.mock_get_db = self.patcher.start()
+        self.mock_collection = MagicMock()
+        #self.mock_get_db.goals = self.mock_collection
+        self.mock_get_db.return_value.goals = self.mock_collection
+
+    def test_success(self):
+
+        # Mock data for a valid goal
+        goal_data = {
+            "_id": "123",
+            "user": "test_user",
+            "goal_name": "Test Goal",
+            "exercise_type": "Running",
+            "schedule": [
+                {"day": "monday", "completed": True},
+                {"day": "wednesday", "completed": False}
+            ]
+        }
+
+        # Mock the `find` method to return the goal data
+        self.mock_collection.find.return_value = [goal_data]
+
+        response = self.app.get("/goals?user=test_user")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Test Goal", response.data)
+        self.assertIn(b"Running", response.data)
+        self.assertIn(b"monday", response.data)
+        self.assertIn(b"wednesday", response.data)
+        self.assertIn(b"true", response.data)
+        self.assertIn(b"false", response.data)
+
+    def test_user_id_required(self):
+
+            # Make a GET request without a user ID
+            response = self.app.get("/goals")
+
+            self.assertEqual(response.status_code, 400)
+            self.assertIn(b"User ID is required", response.data)
+
+    def test_no_goals_for_specified_user(self):
+
+        # Mock the `find` method to return an empty list
+        self.mock_collection.find.return_value = []
+
+        response = self.app.get("/goals?user=another_user")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertIn(b"No goals found for this user", response.data)
+
+    def tearDown(self):
+        self.patcher.stop()
+
 if __name__ == "__main__":
     unittest.main()
