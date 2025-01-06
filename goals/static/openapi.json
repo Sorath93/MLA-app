@@ -26,21 +26,36 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "user": { "type": "string" },
-                  "goal_name": { "type": "string" },
-                  "exercise_type": { "type": "string" },
+                  "user": {
+                    "type": "string"
+                  },
+                  "goal_name": {
+                    "type": "string"
+                  },
+                  "exercise_type": {
+                    "type": "string"
+                  },
                   "schedule": {
                     "type": "array",
                     "items": {
                       "type": "object",
                       "properties": {
-                        "day": { "type": "string" },
-                        "completed": { "type": "boolean" }
+                        "day": {
+                          "type": "string"
+                        },
+                        "completed": {
+                          "type": "boolean"
+                        }
                       }
                     }
                   }
                 },
-                "required": ["user", "name", "exercise_type", "schedule"]
+                "required": [
+                  "user",
+                  "name",
+                  "exercise_type",
+                  "schedule"
+                ]
               }
             }
           }
@@ -51,6 +66,77 @@
           },
           "422": {
             "description": "Validation error"
+          }
+        }
+      }
+    },
+    "goals?user=user": {
+      "get": {
+        "summary": "Retrieve all goals based on user ",
+        "description": "Retrieve all goals from the database for user",
+        "parameters": [
+          {
+            "name": "user",
+            "in": "query",
+            "required": true,
+            "description": "The user to fetch the goals for.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "goals": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "_id": {
+                            "type": "string",
+                            "description": "The unique ID of the goal."
+                          },                   
+                          "goal_name": {
+                            "type": "string",
+                            "description": "The name of the goal."
+                          },
+                          "exercise_type": {
+                            "type": "string",
+                            "description": "The type of exercise in the goal."
+                          },
+                          "schedule": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "day": {
+                                  "type": "string",
+                                  "description": "Day of the schedule."
+                                },
+                                "completed": {
+                                  "type": "boolean",
+                                  "description": "Whether the goal is completed on this day."
+                                }
+                              }
+                            }
+                          },
+                          "user": {
+                            "type": "string",
+                            "description": "The user associated with the goal."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
