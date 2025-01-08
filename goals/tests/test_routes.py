@@ -5,7 +5,7 @@ from unittest.mock import patch, MagicMock
 class AddGoalTestCase(unittest.TestCase):
     def setUp(self):
 
-        '''
+        """
         This method is called before each test.
         It sets up the test client and patches the `get_db` function to return a mock collection.
 
@@ -14,7 +14,7 @@ class AddGoalTestCase(unittest.TestCase):
         The point of these tests is to verify that the route handler behaves as expected when given certain inputs
         and it's not to test the database itself. I.e. we are not testing that the data is actually inserted into the database,
         but that the route handler is correctly running the logic on the data.
-        '''
+        """
 
         self.app = app.test_client()  # Create a test client
         self.app.testing = True  # Enable testing mode
@@ -28,7 +28,8 @@ class AddGoalTestCase(unittest.TestCase):
         # Ensure the `insert_one` method always returns `None`
         self.mock_collection.insert_one.return_value = None
 
-    def test_success(self): # mock_insert):
+    def test_success(self):
+        """This test case sends a POST request to the `/goals/add` endpoint with valid data."""
 
         # Mock data for a valid goal
         goal_data = {
@@ -49,6 +50,7 @@ class AddGoalTestCase(unittest.TestCase):
         self.assertIn(b"Goal added successfully", response.data)
 
     def test_missing_name(self):
+        """This test case sends a POST request to the `/goals/add` endpoint with missing data."""
 
         # data with a missing "name" field
         missing_name = {
@@ -71,6 +73,7 @@ class AddGoalTestCase(unittest.TestCase):
         #self.assertIn(b"missing_fields", response.data)
 
     def test_missing_user(self):
+        """This test case sends a POST request to the `/goals/add` endpoint with missing data."""
 
         # data with a missing "user" field
         missing_user = {
@@ -92,6 +95,7 @@ class AddGoalTestCase(unittest.TestCase):
         self.assertIn(b'"type":"missing"', response.data)
 
     def test_missing_exercise_type(self):
+        """This test case sends a POST request to the `/goals/add` endpoint with missing data."""
 
         # data with a missing "exercise_type" field
         missing_exercise_type = {
@@ -113,6 +117,7 @@ class AddGoalTestCase(unittest.TestCase):
         self.assertIn(b'"type":"missing"', response.data)
 
     def test_missing_schedule(self):
+        """This test case sends a POST request to the `/goals/add` endpoint with missing data."""
 
         # data with a missing "schedule" field
         missing_schedule = {
@@ -131,6 +136,7 @@ class AddGoalTestCase(unittest.TestCase):
         self.assertIn(b'"type":"missing"', response.data)
 
     def test_missing_day(self):
+            """This test case sends a POST request to the `/goals/add` endpoint with missing data."""
 
             # data with a missing "day" field
             missing_day = {
@@ -153,6 +159,7 @@ class AddGoalTestCase(unittest.TestCase):
             self.assertIn(b'"type":"missing"', response.data)
 
     def test_missing_completed(self):
+        """This test case sends a POST request to the `/goals/add` endpoint with missing data."""
 
         # data with a missing "completed" field
         missing_completed = {
@@ -175,6 +182,7 @@ class AddGoalTestCase(unittest.TestCase):
         self.assertIn(b'"type":"missing"', response.data)
 
     def test_completed_field_edge_case(self):
+        """This test case sends a POST request to the `/goals/add` endpoint with an edge case for the "completed" field."""
 
         # data with an edge case "completed" field
         edge_case_completed = {
@@ -197,6 +205,7 @@ class AddGoalTestCase(unittest.TestCase):
         self.assertIn(b'"type":"bool_type"', response.data)
 
     def test_add_goal_database_connection_failure(self):
+        """This test case simulates a database connection failure when adding a goal."""
 
         # Mock a database connection failure
         self.mock_get_db.side_effect = Exception("Database Connection Error")
@@ -220,6 +229,7 @@ class AddGoalTestCase(unittest.TestCase):
         self.assertIn(b"Database Connection Error", response.data)
 
     def database_insertion_failure(self):
+        """This test case simulates a database insertion failure when adding a goal."""
 
         # Mock a database insertion failure
         self.mock_collection.insert_one.side_effect = Exception("Database Insertion Error")
@@ -244,50 +254,6 @@ class AddGoalTestCase(unittest.TestCase):
 
     def tearDown(self):
         self.patcher.stop()
-''''
-    @patch("app.db.goals.insert_one")
-    def test_validation_error_for_completed_field(self, mock_insert):
-        # data with an invalid "completed" field
-        invalid_goal_data = {
-            "user": "test_user",
-            "name": "Test Goal",
-            "exercise_type": "Running",
-            "schedule": [
-                {"day": "monday", "completed": "invalid_value"}
-            ]
-        }
 
-        # Make a POST request with invalid data
-        response = self.app.post("/goals/add", json=invalid_goal_data)
-
-        # Assert the response
-        self.assertEqual(response.status_code, 422)
-        self.assertIn(b"type_error.strictbool", response.data)
-
-
-    @patch("app.db.goals.insert_one")
-    def test_add_goal_database_error(self, mock_insert):
-        # Mock a database insertion failure
-        mock_insert.side_effect = Exception("Database Error")
-
-        # Valid data for a goal
-        goal_data = {
-            "user": "test_user",
-            "name": "Test Goal",
-            "exercise_type": "Running",
-            "schedule": [
-                {"day": "monday", "completed": True},
-                {"day": "wednesday", "completed": False}
-            ]
-        }
-
-        # Make a POST request
-        response = self.app.post("/goals/add", json=goal_data)
-
-        # Assert the response
-        self.assertEqual(response.status_code, 500)
-        self.assertIn(b"Database Error", response.data)
-
-'''
 if __name__ == "__main__":
     unittest.main()
