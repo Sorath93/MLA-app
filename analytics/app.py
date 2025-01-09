@@ -32,7 +32,7 @@ def index():
     return json_util.dumps(exercises_list)
 
 
-@app.route('/stats')
+@app.route('/stats/')
 def stats():
     pipeline = [
         {
