@@ -7,7 +7,7 @@ export async function addGoal(
   exerciseName,
   selectedDays
 ) {
-  return await axios.post(`${config.apiUrl}:8000/goals/add`, {
+  return await axios.post(`${config.apiUrl}/goals/add`, {
     user: currentUser,
     goal_name: goalName,
     exercise_type: exerciseName,
