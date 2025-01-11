@@ -137,7 +137,7 @@ def get_all_goals():
     """
 
     try:
-
+        db = get_db()
         goals_collection = db.goals
         user_id = request.args.get("user")
 
