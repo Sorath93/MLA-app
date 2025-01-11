@@ -1,3 +1,22 @@
+"""
+Flask Application for exercise statistics.
+
+This app provides RESTful endpoints for retrieving exercise data,
+user-specific statistics, and weekly summaries from a MongoDB database.
+
+Features:
+- Prometheus metrics for monitoring.
+- CORS support for cross-origin requests.
+- Environment variable configuration for MongoDB.
+
+Dependencies:
+- Flask
+- Flask-CORS
+- Flask-PyMongo
+- Prometheus-Flask-Exporter
+- python-dotenv
+"""
+
 from dotenv import load_dotenv
 from flask import Flask, render_template, jsonify, request
 from pymongo import MongoClient
@@ -27,13 +46,28 @@ metrics.info('app_info', 'Application info', version='1.0.3')
 
 @app.route('/')
 def index():
+    """
+    Fetch all exercises from the database.
+
+    Returns:
+        str: A JSON string containing a list of all exercises.
+    """
     exercises = db.exercises.find()
     exercises_list = list(exercises)
     return json_util.dumps(exercises_list)
 
 
-@app.route('/stats')
+@app.route('/stats/')
 def stats():
+
+    """
+    Sums the total duration of each exercise type and groups the results by username.
+
+    Returns:
+        Response: A JSON object containing the aggregate statistics.
+    """
+
+
     pipeline = [
         {
             "$group": {
@@ -70,6 +104,15 @@ def stats():
 
 @app.route('/stats/<username>', methods=['GET'])
 def user_stats(username):
+    """
+    Sums the total duration of each exercise type for a specific user.
+
+    Args:
+        username (str): The username for the user which statistics are being fetched.
+
+    Returns:
+        Response: A JSON object.
+    """
     pipeline = [
         {
             "$match": {"username": username}
@@ -109,6 +152,22 @@ def user_stats(username):
 
 @app.route('/stats/weekly/', methods=['GET'])
 def weekly_user_stats():
+    """
+    Retrieve weekly exercise statistics for a specific user.
+
+    Query Parameters:
+        user (str): The username for which stats are fetched.
+        start (str): The start date in 'YYYY-MM-DD' format.
+        end (str): The end date in 'YYYY-MM-DD' format.
+
+    Returns:
+        Response: A JSON object containing weekly statistics for the user.
+        Response: An error response if the date format is invalid or an internal error occurs.
+
+    Raises:
+        ValueError: If the date format is invalid.
+        Exception: If an error occurs during MongoDB query execution.
+    """
     username = request.args.get('user')
     start_date_str = request.args.get('start')
     end_date_str = request.args.get('end')
