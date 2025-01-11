@@ -1,3 +1,23 @@
+"""
+Flask Application for Goal Management.
+
+This app provides endpoints to manage user goals, including creating, retrieving,
+and validating goals using Pydantic models. It integrates with MongoDB as the database.
+
+Features:
+- Swagger UI for API documentation.
+- Health check endpoint for service status.
+- Goal submission with validation using Pydantic.
+- MongoDB integration for storing and retrieving goals.
+
+Dependencies:
+- Flask
+- Flask-Swagger-UI
+- Pydantic
+- MongoDB
+- python-dotenv
+"""
+
 from flask import Flask, jsonify, request
 from flask_swagger_ui import get_swaggerui_blueprint
 from dotenv import load_dotenv
@@ -18,6 +38,13 @@ app.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
 load_dotenv()
 
 def get_db():
+    """
+    Retrieve a MongoDB database connection.
+    The connection URI and database name are read from environment variables MONGO_URI and MONGO_DB, respectively.
+
+    Returns:
+        Database: The MongoDB database object.
+    """
     mongo_uri = os.getenv('MONGO_URI')
     mongo_db = os.getenv('MONGO_DB')
     client = MongoClient(mongo_uri)
@@ -31,10 +58,26 @@ client = MongoClient(mongo_uri)
 db = client[mongo_db]
 
 class ScheduleItem(BaseModel):
+    """
+    Represents a schedule item for a goal.
+
+    Attributes:
+        day (str): The day of the week for the schedule item.
+        completed (bool): Indicates if the schedule item is completed.
+    """
     day: str
     completed: StrictBool
 
 class Goal(BaseModel):
+    """
+    Represents a user goal.
+
+    Attributes:
+        user (str): The user ID associated with the goal.
+        goal_name (str): The name of the goal.
+        exercise_type (str): The type of exercise for the goal.
+        schedule (List[ScheduleItem]): A list of schedule items for the goal.
+    """
     user: str
     goal_name: str
     exercise_type: str
@@ -42,19 +85,33 @@ class Goal(BaseModel):
 
 @app.route("/health", methods=["GET"])
 def health_check():
+    """
+    Health check endpoint to verify the service status.
+    """
     return jsonify({"status": "ok"}), 200
 
 # Example route to insert a goal
 @app.route("/example", methods=["POST"])
 def create_example_goal():
+    """Create an example goal in the database."""
+
     db = get_db()
     example_goal = {"title": "Example Goal", "completed": False}
     db.example_goals.insert_one(example_goal)
     return jsonify({"message": "Goal created successfully"}), 201
 
-# Submit a goal
+
 @app.route("/goals/add", methods=["POST"])
 def add_goal():
+    """
+    Submit a new goal to the database.
+
+    The request body should be a JSON object adhering to the Goal schema.
+
+    Returns:
+        Response: A success message if the goal is added, or an error message if validation fails.
+    """
+
     try:
         db = get_db()
         goal = Goal(**request.json)
@@ -68,34 +125,38 @@ def add_goal():
 # Get All Goals for a specific user
 @app.route("/goals", methods=["GET"])
 def get_all_goals():
+    """
+    Retrieve all goals for a specific user.
+
+    Query Parameters:
+        user (str): The username to filter goals by.
+
+    Returns:
+        Response: A JSON array of goals for the specified user, or an error message if no user is provided.
+                  If no goals exist for the user, a 404 status code is returned.
+    """
+
     try:
-        
+
         goals_collection = db.goals
         user_id = request.args.get("user")
-        
+
         if not user_id:
             return jsonify({"error": "User ID is required"}), 400
-        
+
         # Query the MongoDB database to get goals for the specified user
         goals = list(goals_collection.find({"user": user_id}))
-        
+
         if not goals:
             return jsonify({"message": "No goals found for this user"}), 404
 
         for goal in goals:
-            goal["_id"] = str(goal["_id"])  
+            goal["_id"] = str(goal["_id"])
 
         return jsonify(goals), 200
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-
-
-# Delete a schedule item from a goal
-#@app.route("/goals/id:<int:goal_id>/schedule/day:<str:day>", methods=["DELETE"])
-#def delete_schedule_item(goal_id: int, day: str):
-#    db.goals.update_one({"id": goal_id}, {"$pull": {"schedule": {"day": day}}})
-#    return jsonify({"message": "Schedule item for day {} in goal {} deleted".format(day, goal_id)}), 200
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000)
