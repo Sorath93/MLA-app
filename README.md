@@ -86,7 +86,12 @@ docker-compose down [servicename]
 
 #### Activity Tracking
 
-#### Auth
+#### Auth Service
+
+To run unit tests for the auth service you can open IntellJ and run the test by right clicking on the test folder. This will run all the tests. In order to see the coverage you can also run "Test with Coverage"
+
+Example of Test coverage so far below:
+
 
 #### Frontend
 
