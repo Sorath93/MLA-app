@@ -104,8 +104,9 @@ docker-compose down [servicename]
 
 To run unit tests for the auth service you can open IntellJ and run the test by right clicking on the test folder. This will run all the tests. In order to see the coverage you can also run "Test with Coverage"
 
-Example of Test coverage so far below:
+Example of test coverage so far below:
 
+![image](https://github.com/user-attachments/assets/3d05dfaa-6a0e-49c9-b1df-0b5c13de3bad)
 
 #### Frontend
 
