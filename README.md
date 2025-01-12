@@ -1,21 +1,35 @@
 # MLA Fitness App
 
-##### Table of Contents
-
-- [Introduction](#introduction)
-- [Current Features](#current-features)
-- [Build with Docker Compose](#building-entire-project-with-docker-compose)
-- [Running Unit Tests](#running-unit-tests)
-  - [Goals](#goals)
-  - [Analytics](#analytics)
-  - [Activity Tracking](#activity-tracking)
-  - [Auth](#auth)
-  - [Frontend](#frontend)
-- [MongoDB](#mongodb)
-- [Development without using Docker-Compose](#development-without-using-docker-compose)
-- [Development in Github Codespaces](#development-in-github-codespaces)
-- [Deployment](#deployment)
-
+<!-- TOC -->
+* [MLA Fitness App](#mla-fitness-app)
+    * [Introduction](#introduction)
+    * [Current Features](#current-features)
+  * [Building entire project with Docker Compose](#building-entire-project-with-docker-compose)
+    * [Start existing containers (no rebuild of images)](#start-existing-containers-no-rebuild-of-images)
+      * [Spinning up a single service](#spinning-up-a-single-service)
+      * [Shutting down a service](#shutting-down-a-service)
+  * [Running Unit Tests](#running-unit-tests)
+      * [Goals](#goals)
+      * [Analytics](#analytics)
+      * [Activity Tracking](#activity-tracking)
+      * [Auth Service](#auth-service)
+      * [Frontend](#frontend)
+  * [MongoDB](#mongodb)
+      * [spin up MongoDB without docker-compose:](#spin-up-mongodb-without-docker-compose)
+      * [Spin up MongoDB with docker-compose:](#spin-up-mongodb-with-docker-compose)
+        * [Connect to MongoDB](#connect-to-mongodb)
+  * [Development without using Docker-Compose](#development-without-using-docker-compose)
+      * [Running Node.js Activity Tracker](#running-nodejs-activity-tracker)
+      * [Running Flask application](#running-flask-application)
+        * [Analytics](#analytics-1)
+        * [Goals](#goals-1)
+      * [Running Java application](#running-java-application)
+      * [Start the Frontend](#start-the-frontend)
+  * [Development in Github Codespaces](#development-in-github-codespaces)
+      * [Starting a new Devcontainer](#starting-a-new-devcontainer)
+      * [Check needed packages are installed:](#check-needed-packages-are-installed)
+  * [Deployment](#deployment)
+<!-- TOC -->
 ### Introduction
 
 A simple and interactive fitness tracking application built with multiple microservices and programming languages. This application allows users to track their exercises and monitor their progress over time.
