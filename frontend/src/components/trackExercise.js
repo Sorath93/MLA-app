@@ -182,6 +182,7 @@ const TrackExercise = ({ currentUser }) => {
         <div style={{ marginBottom: '20px' }}>
           <Tooltip title='Running'>
             <IconButton
+              aria-label='Running'
               color={state.exerciseType === 'Running' ? 'primary' : 'default'}
               onClick={() => resetForm('Running')}
             >
@@ -190,6 +191,7 @@ const TrackExercise = ({ currentUser }) => {
           </Tooltip>
           <Tooltip title='Cycling'>
             <IconButton
+              aria-label='Cycling'
               color={state.exerciseType === 'Cycling' ? 'primary' : 'default'}
               onClick={() => resetForm('Cycling')}
             >
@@ -198,6 +200,7 @@ const TrackExercise = ({ currentUser }) => {
           </Tooltip>
           <Tooltip title='Swimming'>
             <IconButton
+              aria-label='Swimming'
               color={state.exerciseType === 'Swimming' ? 'primary' : 'default'}
               onClick={() => resetForm('Swimming')}
             >
@@ -206,6 +209,7 @@ const TrackExercise = ({ currentUser }) => {
           </Tooltip>
           <Tooltip title='Gym'>
             <IconButton
+              aria-label='Gym'
               color={state.exerciseType === 'Gym' ? 'primary' : 'default'}
               onClick={() => resetForm('Gym')}
             >
@@ -214,6 +218,7 @@ const TrackExercise = ({ currentUser }) => {
           </Tooltip>
           <Tooltip title='Other'>
             <IconButton
+              aria-label='Other'
               color={state.exerciseType === 'Other' ? 'primary' : 'default'}
               onClick={() => resetForm('Other')}
             >
