@@ -19,6 +19,8 @@ Dependencies:
 """
 
 from flask import Flask, jsonify, request
+from flask_cors import CORS
+
 from flask_swagger_ui import get_swaggerui_blueprint
 from dotenv import load_dotenv
 from pymongo import MongoClient
@@ -29,6 +31,9 @@ from bson.objectid import ObjectId
 import os
 
 app = Flask(__name__)
+
+CORS(app, resources={r"/*": {"origins": "*"}},
+     methods="GET,HEAD,POST,OPTIONS,PUT,PATCH,DELETE")
 
 SWAGGER_URL = "/docs" # URL for exposing Swagger UI (without trailing '/')
 API_URL = "/static/openapi.json"
