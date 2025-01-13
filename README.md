@@ -1,8 +1,42 @@
 # MLA Fitness App
 
+<!-- TOC -->
+
+- [MLA Fitness App](#mla-fitness-app)
+  * [Introduction](#introduction)
+  * [Current Features](#current-features)
+  - [Building entire project with Docker Compose](#building-entire-project-with-docker-compose)
+    - [Start existing containers (no rebuild of images)](#start-existing-containers-no-rebuild-of-images)
+      - [Spinning up a single service](#spinning-up-a-single-service)
+      - [Shutting down a service](#shutting-down-a-service)
+  - [Running Unit Tests](#running-unit-tests)
+    - [Goals](#goals)
+    - [Analytics](#analytics)
+    - [Activity Tracking](#activity-tracking)
+    - [Auth Service](#auth-service)
+    - [Frontend](#frontend)
+  - [MongoDB](#mongodb)
+    - [spin up MongoDB without docker-compose:](#spin-up-mongodb-without-docker-compose)
+    - [Spin up MongoDB with docker-compose:](#spin-up-mongodb-with-docker-compose)
+      - [Connect to MongoDB](#connect-to-mongodb)
+  - [Development without using Docker-Compose](#development-without-using-docker-compose)
+    - [Running Node.js Activity Tracker](#running-nodejs-activity-tracker)
+    - [Running Flask application](#running-flask-application)
+      - [Analytics](#analytics-1)
+      - [Goals](#goals-1)
+    - [Running Java application](#running-java-application)
+    - [Start the Frontend](#start-the-frontend)
+  - [Development in Github Codespaces](#development-in-github-codespaces)
+    - [Starting a new Devcontainer](#starting-a-new-devcontainer)
+    - [Check needed packages are installed:](#check-needed-packages-are-installed)
+  - [Deployment](#deployment)
+  <!-- TOC -->
+
+### Introduction
+
 A simple and interactive fitness tracking application built with multiple microservices and programming languages. This application allows users to track their exercises and monitor their progress over time.
 
-The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, React, Node.js), the Analytics service uses Python/Flask and the Authentication Microservice using Java.
+The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, React, Node.js), the Analytics service uses Python/Flask, the Goals service uses Python/Flask, and the Authentication Microservice using Java.
 
 ![Screenshot](screenshots/frontpage.png)
 
@@ -11,17 +45,203 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 - User registration for personalized tracking
 - Log various types of exercises with descriptions, duration, and date
 - See weekly and overall statistics
+- Set and track goals
 - Interactive UI with Material-UI components
 - Real-time data persistence with MongoDB
 
-### Prerequisites
+## Building entire project with Docker Compose
 
-- Node.js
-- MongoDB
-- npm or yarn
-- Python Flask
-- Java 8
-  (all already installed in the devcontainer)
+```sh
+docker-compose up --build
+```
+
+### Start existing containers (no rebuild of images)
+
+```sh
+docker-compose up
+```
+
+#### Spinning up a single service
+
+```sh
+docker-compose up [servicename]
+```
+
+#### Shutting down a service
+
+```sh
+docker-compose down [servicename]
+```
+
+## Running Unit Tests
+
+#### Goals
+
+1. It is recommended to use a virtual environment to avoid conflicts with other Python projects. In order to know which Python version to use for the virtual environment, check the Dockerfile in the goals directory. Once you have an environment set up and activated, run the following command inside the goals directory:
+
+   ```sh
+   pip install -r requirements.txt
+   ```
+
+2) Then run the following command:
+
+   ```sh
+   python -m unittest discover ./tests
+   ```
+
+#### Analytics
+
+1. It is recommended to use a virtual environment to avoid conflicts with other Python projects. In order to know which Python version to use for the virtual environment, check the Dockerfile in the analytics directory. Once you have an environment set up and activated, run the following command inside the analytics directory:
+   ```sh
+   pip install -r requirements.txt
+   ```
+2. Then run the following command:
+   ```sh
+   python -m unittest discover ./tests
+   ```
+
+#### Activity Tracking
+
+The application uses a Node.js server for activity tracking. If you decide to spin up the microservices individually you will need to first make sure you are located in the activity tracking directory:
+
+```sh
+cd activity-tracking
+```
+
+Then you will need to run the following command first to bypass conflicting dependencies in the package.json :
+
+```sh
+npm install  --legacy-peer-deps
+```
+
+After running this command you can start running the activity tracking unit tests by running the following command:
+
+```sh
+npm run test -- --passWithNoTests
+```
+
+To generate an activity tracking code coverage report, which will be available to view in the folder location activity-tracking/coverage/cobertura-coverage.xml, run the following command:
+
+```sh
+npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura
+```
+
+#### Auth Service
+
+To run unit tests for the auth service you can open IntellJ and run the test by right clicking on the test folder. This will run all the tests. In order to see the coverage you can also run "Test with Coverage"
+
+Example of test coverage so far below:
+
+![image](screenshots/authservice_test_coverage.png)
+
+#### Frontend
+
+The application uses a React frontend. If you decide to spin up the microservices individually you will need to first make sure you are located in the frontend directory:
+
+```sh
+cd frontend
+```
+
+Then you will need to run the following command first to bypass conflicting dependencies in the package.json :
+
+```sh
+npm install  --legacy-peer-deps
+```
+
+After running this command you can start running the frontend unit tests by running the following command:
+
+```sh
+npm run test
+```
+
+To generate a frontend code coverage report, which will be available to view in the folder location frontend/coverage/cobertura-coverage.xml, run the following command:
+
+```sh
+npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura
+```
+
+## MongoDB
+
+The application uses mongoDB as the database. If you decide to spin up the microservices individually, you will still need to have a mongoDB instance running. There are many ways to install mongoDB; for example, you can install it on your local machine or use docker to spin up a mongoDB container.
+
+This instance will need to be set up with credentials that match the configuration in the application. If not, you can change the environment variables in the docker-compose file and the microservice's configuration to match your mongoDB instance.
+
+#### spin up MongoDB without docker-compose:
+
+```sh
+docker run --name mongodb -d -p 27017:27017 -v mongodbdata:/data/db -e MONGO_INITDB_ROOT_USERNAME=root MONGO_INITDB_ROOT_PASSWORD=cfgmla23 mongo:latest
+```
+
+#### Spin up MongoDB with docker-compose:
+
+```sh
+docker-compose up mongodb
+```
+
+##### Connect to MongoDB
+
+```
+
+mongosh -u root -p cfgmla23 --authenticationDatabase admin --host localhost --port 27017
+```
+
+## Development without using Docker-Compose
+
+#### Running Node.js Activity Tracker
+
+```sh
+cd activity-tracking
+npm install
+nodemon server
+```
+
+#### Running Flask application
+
+It is recommended that you use a Python virtual environment to avoid conflict with other Python projects. You can check which Python version is needed in the Dockerfile for each of the microservices.
+
+##### Analytics
+
+```sh
+cd analytics
+```
+
+```
+pip install -r requirements.txt
+```
+
+```
+flask run -h localhost -p 5050
+```
+
+##### Goals
+
+```sh
+cd goals
+```
+
+```
+pip install -r requirements.txt
+```
+
+```
+flask run -h localhost -p 8000
+```
+
+#### Running Java application
+
+```sh
+cd authservice
+./gradlew clean build
+./gradlew bootRun
+```
+
+#### Start the Frontend
+
+```sh
+cd frontend
+npm install
+npm start
+```
 
 ## Development in Github Codespaces
 
@@ -67,138 +287,6 @@ Done checking installations.
 ```
 
 if you're missing any version, please contact your course administrator.
-q
-
-### Building entire project with Docker (+ starting containers up)
-
-```sh
-docker-compose up --build
-```
-
-### Start existing containers (no rebuild of images)
-
-```sh
-docker-compose up
-```
-
-#### Spinning up a single service
-
-```sh
-docker-compose up [servicename]
-```
-
-#### Shutting down a service
-
-```sh
-docker-compose down [servicename]
-```
-
-## Development without using Docker-Compose
-
-#### Running Node.js Activity Tracker
-
-```sh
-cd activity-tracking
-npm install
-nodemon server
-```
-
-#### Running Flask application
-
-```sh
-cd analytics
-flask run -h localhost -p 5050
-```
-
-```sh
-cd goals
-flask run -h localhost -p 8000
-```
-
-Check you can connect to the Goals microservice
-
-```sh
-curl http://localhost:8000/health
-```
-
-Submit an example goal:
-
-Ensure the mongodb container is running
-
-```sh
-curl -X POST http://localhost:8000/example
-```
-
-#### Running Java application
-
-```sh
-cd authservice
-./gradlew clean build
-./gradlew bootRun
-```
-
-#### Start the Frontend
-
-```sh
-cd frontend
-npm install
-npm start
-```
-
-#### Running the Unit Tests for the Goals Microservice
-
-```sh
-cd goals
-python3 -m unittest discover /tests
-```
-
-#### spin up MongoDB without docker-compose:
-
-```
-
-docker run --name mongodb -d -p 27017:27017 -v mongodbdata:/data/db mongo:latest
-
-```
-
-#### Spin up MongoDB with docker-compose:
-
-You can also use docker-compose to spin up the MongoDB container. This means that you don't have to install MongoDB on your local machine and volumes are managed by Docker.
-
-```sh
-docker-compose up mongodb
-```
-
-### Connect to MongoDB
-
-```
-
-mongosh -u root -p cfgmla23 --authenticationDatabase admin --host localhost --port 27017
-
-```
-
-show registered activities:
-
-```
-
-db.exercises.find()
-
-```
-
-show registered users:
-
-```
-
-db.users.find()
-
-```
-
-show registered goals:
-
-```
-
-db.example_goals.find()
-
-```
 
 ## Deployment
 
