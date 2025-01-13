@@ -21,6 +21,7 @@ Dependencies:
 from flask import Flask, jsonify, request
 
 from flask_swagger_ui import get_swaggerui_blueprint
+from flask_cors import CORS
 from dotenv import load_dotenv
 from pymongo import MongoClient
 from bson import json_util
