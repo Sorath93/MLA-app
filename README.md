@@ -130,6 +130,12 @@ After running this command you can start running the frontend unit tests by runn
 npm run test
 ```
 
+To generate a code coverage report for the frontend run the following command:
+
+```sh
+npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura
+```
+
 ## MongoDB
 
 The application uses mongoDB as the database. If you decide to spin up the microservices individually, you will still need to have a mongoDB instance running. There are many ways to install mongoDB; for example, you can install it on your local machine or use docker to spin up a mongoDB container.
