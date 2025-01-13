@@ -102,6 +102,30 @@ docker-compose down [servicename]
 
 #### Activity Tracking
 
+The application uses a Node.js server for activity tracking. If you decide to spin up the microservices individually you will need to first make sure you are located in the activity tracking directory:
+
+```sh
+cd activity-tracking
+```
+
+Then you will need to run the following command first to bypass conflicting dependencies in the package.json :
+
+```sh
+npm install  --legacy-peer-deps
+```
+
+After running this command you can start running the activity tracking unit tests by running the following command:
+
+```sh
+npm run test -- --passWithNoTests
+```
+
+To generate an activity tracking code coverage report, which will be available to view in the folder location activity-tracking/coverage/cobertura-coverage.xml, run the following command:
+
+```sh
+npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura
+```
+
 #### Auth Service
 
 To run unit tests for the auth service you can open IntellJ and run the test by right clicking on the test folder. This will run all the tests. In order to see the coverage you can also run "Test with Coverage"
@@ -130,7 +154,7 @@ After running this command you can start running the frontend unit tests by runn
 npm run test
 ```
 
-To generate a code coverage report for the frontend run the following command:
+To generate a frontend code coverage report, which will be available to view in the folder location frontend/coverage/cobertura-coverage.xml, run the following command:
 
 ```sh
 npm run test -- --coverage --coverageDirectory=./coverage --coverageReporters=cobertura
