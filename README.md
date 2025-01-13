@@ -132,7 +132,7 @@ To run unit tests for the auth service you can open IntellJ and run the test by 
 
 Example of test coverage so far below:
 
-![image](https://github.com/user-attachments/assets/3d05dfaa-6a0e-49c9-b1df-0b5c13de3bad)
+![image](screenshots/authservice_test_coverage.png)
 
 #### Frontend
 
