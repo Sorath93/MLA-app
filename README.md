@@ -3,8 +3,8 @@
 <!-- TOC -->
 
 - [MLA Fitness App](#mla-fitness-app)
-  _ [Introduction](#introduction)
-  _ [Current Features](#current-features)
+  * [Introduction](#introduction)
+  * [Current Features](#current-features)
   - [Building entire project with Docker Compose](#building-entire-project-with-docker-compose)
     - [Start existing containers (no rebuild of images)](#start-existing-containers-no-rebuild-of-images)
       - [Spinning up a single service](#spinning-up-a-single-service)
