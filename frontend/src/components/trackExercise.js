@@ -10,6 +10,7 @@ import FitnessCenterIcon from '@material-ui/icons/FitnessCenter';
 import OtherIcon from '@material-ui/icons/HelpOutline';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import { Tooltip } from '@material-ui/core';
 
 const muscleGroups = {
   Chest: [
@@ -179,36 +180,51 @@ const TrackExercise = ({ currentUser }) => {
         </Form.Group>
 
         <div style={{ marginBottom: '20px' }}>
-          <IconButton
-            color={state.exerciseType === 'Running' ? 'primary' : 'default'}
-            onClick={() => resetForm('Running')}
-          >
-            <DirectionsRunIcon fontSize='large' />
-          </IconButton>
-          <IconButton
-            color={state.exerciseType === 'Cycling' ? 'primary' : 'default'}
-            onClick={() => resetForm('Cycling')}
-          >
-            <BikeIcon fontSize='large' />
-          </IconButton>
-          <IconButton
-            color={state.exerciseType === 'Swimming' ? 'primary' : 'default'}
-            onClick={() => resetForm('Swimming')}
-          >
-            <PoolIcon fontSize='large' />
-          </IconButton>
-          <IconButton
-            color={state.exerciseType === 'Gym' ? 'primary' : 'default'}
-            onClick={() => resetForm('Gym')}
-          >
-            <FitnessCenterIcon fontSize='large' />
-          </IconButton>
-          <IconButton
-            color={state.exerciseType === 'Other' ? 'primary' : 'default'}
-            onClick={() => resetForm('Other')}
-          >
-            <OtherIcon fontSize='large' />
-          </IconButton>
+          <Tooltip title='Running'>
+            <IconButton
+              aria-label='Running'
+              color={state.exerciseType === 'Running' ? 'primary' : 'default'}
+              onClick={() => resetForm('Running')}
+            >
+              <DirectionsRunIcon fontSize='large' />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title='Cycling'>
+            <IconButton
+              aria-label='Cycling'
+              color={state.exerciseType === 'Cycling' ? 'primary' : 'default'}
+              onClick={() => resetForm('Cycling')}
+            >
+              <BikeIcon fontSize='large' />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title='Swimming'>
+            <IconButton
+              aria-label='Swimming'
+              color={state.exerciseType === 'Swimming' ? 'primary' : 'default'}
+              onClick={() => resetForm('Swimming')}
+            >
+              <PoolIcon fontSize='large' />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title='Gym'>
+            <IconButton
+              aria-label='Gym'
+              color={state.exerciseType === 'Gym' ? 'primary' : 'default'}
+              onClick={() => resetForm('Gym')}
+            >
+              <FitnessCenterIcon fontSize='large' />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title='Other'>
+            <IconButton
+              aria-label='Other'
+              color={state.exerciseType === 'Other' ? 'primary' : 'default'}
+              onClick={() => resetForm('Other')}
+            >
+              <OtherIcon fontSize='large' />
+            </IconButton>
+          </Tooltip>
         </div>
         {state.exerciseType && (
           <>
