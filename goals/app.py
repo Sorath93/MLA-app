@@ -19,7 +19,6 @@ Dependencies:
 """
 
 from flask import Flask, jsonify, request
-from flask_cors import CORS
 
 from flask_swagger_ui import get_swaggerui_blueprint
 from dotenv import load_dotenv
@@ -107,6 +106,7 @@ def create_example_goal():
 
 
 @app.route("/goals/add", methods=["POST"])
+# @cross_origin(origins="http://localhost:3000")
 def add_goal():
     """
     Submit a new goal to the database.
